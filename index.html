@@ -227,6 +227,7 @@ function setLanguage(lang){
   });
   document.getElementById("language").value=safe;
   try{localStorage.setItem("tuxixi_lang",safe);}catch{}
+  if(typeof renderPosts==="function")renderPosts(safe);
 }
 
 function setTheme(theme){
@@ -357,12 +358,14 @@ function renderMarkdown(md){
   closeList();
   return out;
 }
+const DATE_RE=/^(?:(?:tarix|tarih|date)\s*:\s*)?[*_]?(\d{4}[-./]\d{1,2}[-./]\d{1,2}|\d{1,2}[-./]\d{1,2}[-./]\d{4})[*_]?$/i;
 function parsePost(md,index){
   const lines=md.replace(/\r\n/g,"\n").split("\n").map(l=>l.trim());
   const h1=lines.find(l=>/^#\s+/.test(l));
   const title=h1?h1.replace(/^#\s+/,""):"Post #"+(index+1);
-  const date=lines.find(l=>/^\d{4}-\d{2}-\d{2}$/.test(l))||"";
-  const bodyLines=lines.filter(l=>l&&l!==h1&&l!==date&&!l.startsWith("#")&&!l.startsWith("```")&&!l.startsWith("!["));
+  const dateLine=lines.find(l=>DATE_RE.test(l))||"";
+  const date=dateLine?(dateLine.match(DATE_RE)[1]||""):"";
+  const bodyLines=lines.filter(l=>l&&l!==h1&&l!==dateLine&&!l.startsWith("#")&&!l.startsWith("```")&&!l.startsWith("!["));
   const excerpt=(bodyLines[0]||"").replace(/^[-*]\s+/,"").replace(/[*`[\]()]/g,"");
   return{title,date,excerpt,html:renderMarkdown(md)};
 }
@@ -374,30 +377,106 @@ function showEmptyPosts(box){
   p.textContent=(translations[document.documentElement.lang]||translations.en).postsEmpty;
   box.appendChild(p);
 }
+async function getPostFileDate(){
+  try{
+    const r=await fetch(`https://api.github.com/repos/${GITHUB_OWNER}/${GITHUB_REPO}/commits?path=${encodeURIComponent(POST_FILE)}&per_page=1`,{cache:"no-store"});
+    if(!r.ok)return "";
+    const data=await r.json();
+    const iso=data&&data[0]&&data[0].commit&&data[0].commit.committer&&data[0].commit.committer.date;
+    if(!iso)return "";
+    const d=new Date(iso);
+    const pad=n=>String(n).padStart(2,"0");
+    return `${pad(d.getDate())}.${pad(d.getMonth()+1)}.${d.getFullYear()}`;
+  }catch{return "";}
+}
+let allPosts=[];
+let postFallbackDate="";
+const trCache=new Map();
+
+async function translateText(text,lang){
+  if(!text||!text.trim())return text;
+  const key=lang+"::"+text;
+  if(trCache.has(key))return trCache.get(key);
+  try{
+    const url=`https://translate.googleapis.com/translate_a/single?client=gtx&sl=auto&tl=${encodeURIComponent(lang)}&dt=t&q=${encodeURIComponent(text)}`;
+    const r=await fetch(url);
+    if(!r.ok)return text;
+    const data=await r.json();
+    const out=Array.isArray(data&&data[0])?data[0].map(p=>p[0]||"").join(""):text;
+    trCache.set(key,out||text);
+    return out||text;
+  }catch{return text;}
+}
+
+async function translateHtml(html,lang){
+  const key="html::"+lang+"::"+html;
+  if(trCache.has(key))return trCache.get(key);
+  const tpl=document.createElement("div");
+  tpl.innerHTML=html;
+  const walker=document.createTreeWalker(tpl,NodeFilter.SHOW_TEXT);
+  const nodes=[];
+  let n;
+  while((n=walker.nextNode())){
+    if(!n.nodeValue.trim())continue;
+    if(n.parentElement&&n.parentElement.closest("code,pre"))continue;
+    nodes.push(n);
+  }
+  await Promise.all(nodes.map(async node=>{
+    node.nodeValue=await translateText(node.nodeValue,lang);
+  }));
+  const res=tpl.innerHTML;
+  trCache.set(key,res);
+  return res;
+}
+
+async function openTranslatedPost(post){
+  const lang=document.documentElement.lang||"en";
+  openPost(post.html);
+  const translated=await translateHtml(post.html,lang);
+  if(document.getElementById("postModal").classList.contains("open")){
+    document.getElementById("postBody").innerHTML=translated;
+  }
+}
+
+async function renderPosts(lang){
+  const box=document.getElementById("posts");
+  if(!allPosts.length)return;
+  const target=lang||document.documentElement.lang||"en";
+  const dict=translations[target]||translations.en;
+  box.innerHTML="";
+  allPosts.forEach(post=>{
+    const btn=document.createElement("button");
+    btn.type="button";
+    btn.className="post-card";
+    btn.onclick=()=>openTranslatedPost(post);
+    const shownDate=post.date||postFallbackDate;
+    if(shownDate){const d=document.createElement("span");d.className="post-date";d.textContent=shownDate;btn.appendChild(d);}
+    const t=document.createElement("span");t.className="post-title";t.textContent=post.title;btn.appendChild(t);
+    let ex=null;
+    if(post.excerpt){ex=document.createElement("span");ex.className="post-excerpt";ex.textContent=post.excerpt;btn.appendChild(ex);}
+    const more=document.createElement("span");more.className="post-more";more.dataset.i="readMore";more.textContent=dict.readMore;btn.appendChild(more);
+    box.appendChild(btn);
+    translateText(post.title,target).then(v=>{if((document.documentElement.lang||"en")===target)t.textContent=v;});
+    if(ex)translateText(post.excerpt,target).then(v=>{if((document.documentElement.lang||"en")===target)ex.textContent=v;});
+  });
+}
+
 async function loadPosts(){
   const box=document.getElementById("posts");
   try{
-    let res=await fetch(POST_FILE,{cache:"no-store"});
+    let [res,fallbackDate]=await Promise.all([
+      fetch(POST_FILE,{cache:"no-store"}),
+      getPostFileDate()
+    ]);
+    postFallbackDate=fallbackDate;
     if(!res.ok)res=await fetch(`https://raw.githubusercontent.com/${GITHUB_OWNER}/${GITHUB_REPO}/main/${POST_FILE}`,{cache:"no-store"});
     if(!res.ok)throw new Error("HTTP "+res.status);
     const raw=(await res.text()).trim();
     if(!raw){showEmptyPosts(box);return;}
     const chunks=raw.replace(/\r\n/g,"\n").split(/\n\s*---+\s*\n/).map(s=>s.trim()).filter(Boolean);
-    const posts=chunks.map((c,i)=>parsePost(c,i));
-    if(!posts.length){showEmptyPosts(box);return;}
-    box.innerHTML="";
-    const dict=translations[document.documentElement.lang]||translations.en;
-    posts.forEach(post=>{
-      const btn=document.createElement("button");
-      btn.type="button";
-      btn.className="post-card";
-      btn.onclick=()=>openPost(post.html);
-      if(post.date){const d=document.createElement("span");d.className="post-date";d.textContent=post.date;btn.appendChild(d);}
-      const t=document.createElement("span");t.className="post-title";t.textContent=post.title;btn.appendChild(t);
-      if(post.excerpt){const ex=document.createElement("span");ex.className="post-excerpt";ex.textContent=post.excerpt;btn.appendChild(ex);}
-      const more=document.createElement("span");more.className="post-more";more.dataset.i="readMore";more.textContent=dict.readMore;btn.appendChild(more);
-      box.appendChild(btn);
-    });
+    allPosts=chunks.map((c,i)=>parsePost(c,i));
+    if(!allPosts.length){showEmptyPosts(box);return;}
+    renderPosts(document.documentElement.lang||"en");
   }catch(e){
     console.error("Posts load failed:",e);
     showEmptyPosts(box);
