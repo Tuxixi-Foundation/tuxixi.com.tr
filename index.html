@@ -96,35 +96,7 @@ h2 { font-size: 1.15rem; font-weight: 500; }
 <section id="about"><div class="columns">
 <div><h2 data-i="aboutTitle">About</h2><p data-i="aboutText">TUXIXI is a simple terminal emulator for Linux. It uses your system shell instead of creating a new one.</p></div>
 <div><h2 data-i="featuresTitle">Features</h2><ul class="featurelist"><li data-i="f1">Clean, simple interface</li><li data-i="f2">GTK4 and VTE</li><li data-i="f3">Customizable color themes</li><li data-i="f4">Keyboard shortcuts</li><li data-i="f5">Aliases and settings</li><li data-i="f6">Open source</li></ul></div>
-<div id="screenshots"><h2 data-i="shotsTitle">Screenshots</h2><div class="gallery">
-<button aria-label="TUXIXI Terminal — purple theme" class="shot" onclick="openShot(this)" type="button">
-<img alt="TUXIXI Terminal — purple theme" loading="lazy" src="assets/photos/shot-1.png"/>
-</button>
-<button aria-label="TUXIXI Terminal — olive theme" class="shot" onclick="openShot(this)" type="button">
-<img alt="TUXIXI Terminal — olive theme" loading="lazy" src="assets/photos/shot-2.png"/>
-</button>
-<button aria-label="TUXIXI Terminal — clean black terminal" class="shot" onclick="openShot(this)" type="button">
-<img alt="TUXIXI Terminal — clean black terminal" loading="lazy" src="assets/photos/shot-3.png"/>
-</button>
-<button aria-label="TUXIXI Terminal — teal theme" class="shot" onclick="openShot(this)" type="button">
-<img alt="TUXIXI Terminal — teal theme" loading="lazy" src="assets/photos/shot-4.png"/>
-</button>
-<button aria-label="TUXIXI Terminal — amber theme" class="shot" onclick="openShot(this)" type="button">
-<img alt="TUXIXI Terminal — amber theme" loading="lazy" src="assets/photos/shot-5.png"/>
-</button>
-<button aria-label="TUXIXI Terminal — amber theme preview" class="shot" onclick="openShot(this)" type="button">
-<img alt="TUXIXI Terminal — amber theme preview" loading="lazy" src="assets/photos/shot-6.png"/>
-</button>
-<button aria-label="TUXIXI terminal screenshot" class="shot" onclick="openShot(this)" type="button">
-<img alt="TUXIXI terminal screenshot" loading="lazy" src="assets/photos/shot-7.png"/>
-</button>
-<button aria-label="TUXIXI terminal screenshot" class="shot" onclick="openShot(this)" type="button">
-<img alt="TUXIXI terminal screenshot" loading="lazy" src="assets/photos/shot-8.png"/>
-</button>
-<button aria-label="TUXIXI terminal screenshot" class="shot" onclick="openShot(this)" type="button">
-<img alt="TUXIXI terminal screenshot" loading="lazy" src="assets/photos/shot-9.png"/>
-</button>
-</div>
+<div id="screenshots"><h2 data-i="shotsTitle">Screenshots</h2><div class="gallery" id="gallery"><p class="muted" data-i="shotsLoading">Loading screenshots...</p></div>
 </div>
 <div><h2 data-i="linksTitle">Links</h2><ul class="linklist"><li><a data-i="releaseLink" href="https://github.com/Tuxixi-project/TUXIXI-Terminal/releases" rel="noopener" target="_blank">→ Downloads</a></li><li><a data-i="sourceLink" href="https://github.com/Tuxixi-project/TUXIXI-Terminal" rel="noopener" target="_blank">→ Source code</a></li><li><a data-i="issuesLink" href="https://github.com/Tuxixi-project/TUXIXI-Terminal/issues" rel="noopener" target="_blank">→ Report an issue</a></li><li><a data-i="docsLink" href="https://github.com/Tuxixi-project/TUXIXI-Terminal/blob/main/README.md" rel="noopener" target="_blank">→ Documentation</a></li></ul></div>
 </div></section>
@@ -132,10 +104,16 @@ h2 { font-size: 1.15rem; font-weight: 500; }
 <footer><div class="wrap foot"><span data-i="footer">TUXIXI — A simple terminal for Linux.</span><span><a href="https://github.com/Tuxixi-project/TUXIXI-Terminal" rel="noopener" target="_blank">GitHub</a> · GNU GPL v3.0</span></div></footer>
 <div aria-label="Screenshot" aria-modal="true" class="modal" id="modal" role="dialog"><button onclick="closeShot()" type="button">Close ✕</button><img alt="" id="modalImg"/></div>
 <script>
+const GITHUB_OWNER="Tuxixi-Foundation";
+const GITHUB_REPO="tuxixi.com.tr";
+const PHOTOS_DIR="assets/photos";
+const LOGO_FILE="tuxixi-512.png";
+const IMAGE_RE=/\.(png|jpe?g|webp|gif|avif|svg)$/i;
+
 const translations={
-en:{home:"Home",downloadNav:"Download",screenshotsNav:"Screenshots",aboutNav:"About",eyebrow:"Open-source terminal for Linux",lead:"A simple and lightweight terminal for Linux.",description:"TUXIXI is a terminal emulator built with Python, GTK4 and VTE. It offers a clean interface for everyday work, with useful shortcuts and customizable colors.",downloadBtn:"Download latest release ↗",aboutTitle:"About",aboutText:"TUXIXI is a simple terminal emulator for Linux. It uses your system shell instead of creating a new one.",readMore:"Read more →",featuresTitle:"Features",f1:"Clean, simple interface",f2:"Built with GTK4 and VTE",f3:"Customizable color themes",f4:"Keyboard shortcuts",f5:"Aliases and settings",f6:"Open source",shotsTitle:"Screenshots",allShots:"View project screenshots →",linksTitle:"Links",releaseLink:"→ Downloads",sourceLink:"→ Source code",issuesLink:"→ Report an issue",docsLink:"→ Documentation",footer:"TUXIXI — A simple terminal for Linux."},
-az:{home:"Ana səhifə",downloadNav:"Yüklə",screenshotsNav:"Şəkillər",aboutNav:"Haqqında",eyebrow:"Linux üçün açıq mənbəli terminal",lead:"Linux üçün sadə və yüngül terminal.",description:"TUXIXI Python, GTK4 və VTE ilə hazırlanmış terminal emulyatorudur. Gündəlik iş üçün təmiz interfeys, rahat qısayollar və fərdiləşdirilə bilən rənglər təqdim edir.",downloadBtn:"Son buraxılışı yüklə ↗",aboutTitle:"Haqqında",aboutText:"TUXIXI Linux üçün sadə terminal emulyatorudur. Yeni shell yaratmaq əvəzinə sistemindəki shell-dən istifadə edir.",readMore:"Ətraflı →",featuresTitle:"İmkanlar",f1:"Sadə və təmiz interfeys",f2:"GTK4 və VTE ilə hazırlanıb",f3:"Dəyişdirilə bilən rəng mövzuları",f4:"Klaviatura qısayolları",f5:"Alias və tənzimləmələr",f6:"Açıq mənbə",shotsTitle:"Ekran görüntüləri",allShots:"Bütün şəkillərə bax →",linksTitle:"Keçidlər",releaseLink:"→ Yükləmələr",sourceLink:"→ Mənbə kodu",issuesLink:"→ Xəta bildirişi",docsLink:"→ Sənədləşmə",footer:"TUXIXI — Linux üçün sadə terminal."},
-tr:{home:"Ana sayfa",downloadNav:"İndir",screenshotsNav:"Ekran görüntüleri",aboutNav:"Hakkında",eyebrow:"Linux için açık kaynaklı terminal",lead:"Linux için sade ve hafif bir terminal.",description:"TUXIXI, Python, GTK4 ve VTE ile geliştirilmiş bir terminal emülatörüdür. Günlük kullanım için temiz bir arayüz, kullanışlı kısayollar ve özelleştirilebilir renkler sunar.",downloadBtn:"En son sürümü indir ↗",aboutTitle:"Hakkında",aboutText:"TUXIXI, Linux için sade bir terminal emülatörüdür. Yeni bir shell oluşturmak yerine sisteminizdeki shell'i kullanır.",readMore:"Devamını oku →",featuresTitle:"Özellikler",f1:"Temiz ve sade arayüz",f2:"GTK4 ve VTE ile geliştirildi",f3:"Özelleştirilebilir renk temaları",f4:"Klavye kısayolları",f5:"Alias ve ayarlar",f6:"Açık kaynak",shotsTitle:"Ekran görüntüleri",allShots:"Tüm ekran görüntülerini gör →",linksTitle:"Bağlantılar",releaseLink:"→ İndirmeler",sourceLink:"→ Kaynak kodu",issuesLink:"→ Hata bildir",docsLink:"→ Belgeler",footer:"TUXIXI — Linux için sade bir terminal."}
+en:{home:"Home",downloadNav:"Download",screenshotsNav:"Screenshots",aboutNav:"About",eyebrow:"Open-source terminal for Linux",lead:"A simple and lightweight terminal for Linux.",description:"TUXIXI is a terminal emulator built with Python, GTK4 and VTE. It offers a clean interface for everyday work, with useful shortcuts and customizable colors.",downloadBtn:"Download latest release ↗",aboutTitle:"About",aboutText:"TUXIXI is a simple terminal emulator for Linux. It uses your system shell instead of creating a new one.",readMore:"Read more →",featuresTitle:"Features",f1:"Clean, simple interface",f2:"Built with GTK4 and VTE",f3:"Customizable color themes",f4:"Keyboard shortcuts",f5:"Aliases and settings",f6:"Open source",shotsTitle:"Screenshots",shotsLoading:"Loading screenshots...",shotsEmpty:"No screenshots yet.",allShots:"View project screenshots →",linksTitle:"Links",releaseLink:"→ Downloads",sourceLink:"→ Source code",issuesLink:"→ Report an issue",docsLink:"→ Documentation",footer:"TUXIXI — A simple terminal for Linux."},
+az:{home:"Ana səhifə",downloadNav:"Yüklə",screenshotsNav:"Şəkillər",aboutNav:"Haqqında",eyebrow:"Linux üçün açıq mənbəli terminal",lead:"Linux üçün sadə və yüngül terminal.",description:"TUXIXI Python, GTK4 və VTE ilə hazırlanmış terminal emulyatorudur. Gündəlik iş üçün təmiz interfeys, rahat qısayollar və fərdiləşdirilə bilən rənglər təqdim edir.",downloadBtn:"Son buraxılışı yüklə ↗",aboutTitle:"Haqqında",aboutText:"TUXIXI Linux üçün sadə terminal emulyatorudur. Yeni shell yaratmaq əvəzinə sistemindəki shell-dən istifadə edir.",readMore:"Ətraflı →",featuresTitle:"İmkanlar",f1:"Sadə və təmiz interfeys",f2:"GTK4 və VTE ilə hazırlanıb",f3:"Dəyişdirilə bilən rəng mövzuları",f4:"Klaviatura qısayolları",f5:"Alias və tənzimləmələr",f6:"Açıq mənbə",shotsTitle:"Ekran görüntüləri",shotsLoading:"Şəkillər yüklənir...",shotsEmpty:"Hələ ekran görüntüsü yoxdur.",allShots:"Bütün şəkillərə bax →",linksTitle:"Keçidlər",releaseLink:"→ Yükləmələr",sourceLink:"→ Mənbə kodu",issuesLink:"→ Xəta bildirişi",docsLink:"→ Sənədləşmə",footer:"TUXIXI — Linux üçün sadə terminal."},
+tr:{home:"Ana sayfa",downloadNav:"İndir",screenshotsNav:"Ekran görüntüleri",aboutNav:"Hakkında",eyebrow:"Linux için açık kaynaklı terminal",lead:"Linux için sade ve hafif bir terminal.",description:"TUXIXI, Python, GTK4 ve VTE ile geliştirilmiş bir terminal emülatörüdür. Günlük kullanım için temiz bir arayüz, kullanışlı kısayollar ve özelleştirilebilir renkler sunar.",downloadBtn:"En son sürümü indir ↗",aboutTitle:"Hakkında",aboutText:"TUXIXI, Linux için sade bir terminal emülatörüdür. Yeni bir shell oluşturmak yerine sisteminizdeki shell'i kullanır.",readMore:"Devamını oku →",featuresTitle:"Özellikler",f1:"Temiz ve sade arayüz",f2:"GTK4 ve VTE ile geliştirildi",f3:"Özelleştirilebilir renk temaları",f4:"Klavye kısayolları",f5:"Alias ve ayarlar",f6:"Açık kaynak",shotsTitle:"Ekran görüntüleri",shotsLoading:"Ekran görüntüleri yükleniyor...",shotsEmpty:"Henüz ekran görüntüsü yok.",allShots:"Tüm ekran görüntülerini gör →",linksTitle:"Bağlantılar",releaseLink:"→ İndirmeler",sourceLink:"→ Kaynak kodu",issuesLink:"→ Hata bildir",docsLink:"→ Belgeler",footer:"TUXIXI — Linux için sade bir terminal."}
 };
 function setLanguage(lang){const dict=translations[lang]||translations.en;document.documentElement.lang=lang;document.querySelectorAll("[data-i]").forEach(el=>{const key=el.dataset.i;if(dict[key])el.textContent=dict[key]});document.getElementById("language").value=lang;}
 document.getElementById("language").addEventListener("change",e=>setLanguage(e.target.value));
@@ -144,6 +122,68 @@ function openShot(button){const modal=document.getElementById("modal"),img=docum
 function closeShot(){document.getElementById("modal").classList.remove("open");document.getElementById("modalImg").src=""}
 document.getElementById("modal").addEventListener("click",e=>{if(e.target.id==="modal")closeShot()});
 document.addEventListener("keydown",e=>{if(e.key==="Escape")closeShot()});
+
+function detectRepo(){
+  if(GITHUB_OWNER&&GITHUB_REPO)return{owner:GITHUB_OWNER,repo:GITHUB_REPO};
+  const host=window.location.hostname;
+  const parts=window.location.pathname.split("/").filter(Boolean);
+  if(host.endsWith(".github.io")){
+    const owner=host.replace(/\.github\.io$/,"");
+    const first=parts[0]||"";
+    const repo=(first&&!first.includes("."))?first:owner+".github.io";
+    return{owner,repo};
+  }
+  return{owner:"Tuxixi-Foundation",repo:"tuxixi.com.tr"};
+}
+
+async function loadScreenshots(){
+  const gallery=document.getElementById("gallery");
+  const {owner,repo}=detectRepo();
+  try{
+    const res=await fetch(`https://api.github.com/repos/${owner}/${repo}/contents/${PHOTOS_DIR}`);
+    if(!res.ok)throw new Error("HTTP "+res.status);
+    const items=await res.json();
+    const images=Array.isArray(items)
+      ? items.filter(f=>f.type==="file"&&IMAGE_RE.test(f.name)&&f.name.toLowerCase()!==LOGO_FILE.toLowerCase())
+             .sort((a,b)=>a.name.localeCompare(b.name,undefined,{numeric:true,sensitivity:"base"}))
+      : [];
+    gallery.innerHTML="";
+    if(!images.length){
+      const p=document.createElement("p");
+      p.className="muted";
+      p.dataset.i="shotsEmpty";
+      const dict=translations[document.documentElement.lang]||translations.en;
+      p.textContent=dict.shotsEmpty;
+      gallery.appendChild(p);
+      return;
+    }
+    images.forEach(file=>{
+      const label="TUXIXI Terminal — "+file.name.replace(/\.[^.]+$/,"").replace(/[-_]+/g," ");
+      const btn=document.createElement("button");
+      btn.type="button";
+      btn.className="shot";
+      btn.setAttribute("aria-label",label);
+      btn.onclick=()=>openShot(btn);
+      const img=document.createElement("img");
+      img.alt=label;
+      img.loading="lazy";
+      img.src=`${PHOTOS_DIR}/${encodeURIComponent(file.name)}`;
+      img.onerror=()=>{if(file.download_url&&img.src!==file.download_url)img.src=file.download_url;};
+      btn.appendChild(img);
+      gallery.appendChild(btn);
+    });
+  }catch(e){
+    console.error("Screenshots load failed:",{owner,repo,dir:PHOTOS_DIR,error:e});
+    gallery.innerHTML="";
+    const p=document.createElement("p");
+    p.className="muted";
+    p.dataset.i="shotsEmpty";
+    const dict=translations[document.documentElement.lang]||translations.en;
+    p.textContent=dict.shotsEmpty;
+    gallery.appendChild(p);
+  }
+}
+loadScreenshots();
 </script>
 </body>
 </html>
