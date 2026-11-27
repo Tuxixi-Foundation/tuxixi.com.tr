@@ -65,6 +65,25 @@ section{padding:36px 0;border-top:1px solid var(--line)}
 .shot{display:block;width:100%;padding:0;overflow:hidden;background:var(--panel);border:1px solid var(--line);color:var(--text);cursor:pointer;border-radius:4px;transition:border-color .15s,transform .15s}
 .shot:hover{border-color:var(--accent);transform:translateY(-2px)}
 .shot img{display:block;width:100%;aspect-ratio:16/10;object-fit:contain;background:var(--panel)}
+.posts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:16px}
+.post-card{display:flex;flex-direction:column;gap:8px;width:100%;padding:16px;text-align:left;background:var(--panel);border:1px solid var(--line);color:var(--text);cursor:pointer;border-radius:4px;transition:border-color .15s,transform .15s}
+.post-card:hover{border-color:var(--accent);transform:translateY(-2px)}
+.post-date{font-size:.78rem;color:var(--muted)}
+.post-title{font-size:1rem;font-weight:500;color:var(--text)}
+.post-excerpt{font-size:.84rem;color:var(--muted);line-height:1.5;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.post-more{margin-top:auto;padding-top:4px;font-size:.82rem;color:var(--accent)}
+.post-box{width:min(760px,100%);max-height:84vh;overflow:auto;background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:26px 24px;color:var(--text)}
+.post-box h1,.post-box h2,.post-box h3{margin:16px 0 8px;font-weight:500}
+.post-box h1{font-size:1.5rem;margin-top:4px}
+.post-box h2{font-size:1.2rem}
+.post-box h3{font-size:1.05rem}
+.post-box p{margin:10px 0;line-height:1.65}
+.post-box ul{padding-left:20px;margin:10px 0}
+.post-box li{margin:4px 0}
+.post-box code{background:var(--panel);border:1px solid var(--line);padding:1px 5px;border-radius:3px;font-size:.88em}
+.post-box pre{background:var(--panel);border:1px solid var(--line);padding:12px;border-radius:4px;overflow:auto}
+.post-box pre code{border:0;padding:0;background:transparent}
+.post-box img{max-width:100%;height:auto;border-radius:4px;margin:10px 0}
 footer{border-top:1px solid var(--line);padding:18px 0;font-size:.82rem;color:var(--muted)}
 .foot{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 .modal{display:none;position:fixed;inset:0;z-index:10;background:#000e;place-items:center;padding:20px}
@@ -75,7 +94,7 @@ footer{border-top:1px solid var(--line);padding:18px 0;font-size:.82rem;color:va
 @media(max-width:780px){
   .hero{grid-template-columns:1fr;gap:24px;padding:40px 0}
   .columns{grid-template-columns:1fr;gap:26px}
-  .gallery{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .gallery,.posts{grid-template-columns:repeat(2,minmax(0,1fr))}
   .navright{gap:12px}
 }
 @media(max-width:520px){
@@ -86,7 +105,7 @@ footer{border-top:1px solid var(--line);padding:18px 0;font-size:.82rem;color:va
   .links a{font-size:.82rem}
   .hero{padding:30px 0}
   .hero-logo{max-width:140px}
-  .gallery{grid-template-columns:1fr}
+  .gallery,.posts{grid-template-columns:1fr}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
 </style>
@@ -99,7 +118,8 @@ footer{border-top:1px solid var(--line);padding:18px 0;font-size:.82rem;color:va
 <a data-i="home" href="#home">Home</a>
 <a data-i="downloadNav" href="#download">Download</a>
 <a data-i="screenshotsNav" href="#screenshots">Screenshots</a>
-<a data-i="assetsNav" href="https://github.com/Tuxixi-Foundation/tuxixi.com.tr/tree/main/assets/photos" rel="noopener" target="_blank">Assets</a>
+<a data-i="blogNav" href="#blog">Blog</a>
+<a data-i="assetsNav" href="https://assets.tuxixi.com.tr/" rel="noopener" target="_blank">Assets</a>
 <a data-i="aboutNav" href="#about">About</a>
 <a href="https://github.com/Tuxixi-project/TUXIXI-Terminal" rel="noopener" target="_blank">GitHub</a>
 </div>
@@ -145,7 +165,6 @@ footer{border-top:1px solid var(--line);padding:18px 0;font-size:.82rem;color:va
 <ul class="linklist">
 <li><a data-i="releaseLink" href="https://github.com/Tuxixi-project/TUXIXI-Terminal/releases" rel="noopener" target="_blank">→ Downloads</a></li>
 <li><a data-i="sourceLink" href="https://github.com/Tuxixi-project/TUXIXI-Terminal" rel="noopener" target="_blank">→ Source code</a></li>
-<li><a data-i="assetsLink" href="https://github.com/Tuxixi-Foundation/tuxixi.com.tr/tree/main/assets/photos" rel="noopener" target="_blank">→ Assets</a></li>
 <li><a data-i="issuesLink" href="https://github.com/Tuxixi-project/TUXIXI-Terminal/issues" rel="noopener" target="_blank">→ Report an issue</a></li>
 <li><a data-i="docsLink" href="https://github.com/Tuxixi-project/TUXIXI-Terminal/blob/main/README.md" rel="noopener" target="_blank">→ Documentation</a></li>
 </ul>
@@ -156,9 +175,16 @@ footer{border-top:1px solid var(--line);padding:18px 0;font-size:.82rem;color:va
 <section id="screenshots">
 <div class="section-head">
 <h2 data-i="shotsTitle">Screenshots</h2>
-<a class="textlink" data-i="allShots" href="https://github.com/Tuxixi-Foundation/tuxixi.com.tr/tree/main/assets/photos" rel="noopener" target="_blank">View all assets →</a>
+<a class="textlink" data-i="allShots" href="https://assets.tuxixi.com.tr/" rel="noopener" target="_blank">View all assets →</a>
 </div>
 <div class="gallery" id="gallery"><p class="muted" data-i="shotsLoading">Loading screenshots...</p></div>
+</section>
+
+<section id="blog">
+<div class="section-head">
+<h2 data-i="blogTitle">Blog</h2>
+</div>
+<div class="posts" id="posts"><p class="muted" data-i="postsLoading">Loading posts...</p></div>
 </section>
 </main>
 
@@ -172,17 +198,23 @@ footer{border-top:1px solid var(--line);padding:18px 0;font-size:.82rem;color:va
 <img alt="" id="modalImg"/>
 </div>
 
+<div aria-label="Blog post" aria-modal="true" class="modal" id="postModal" role="dialog">
+<button data-i="closeBtn" onclick="closePost()" type="button">Close ✕</button>
+<article class="post-box" id="postBody"></article>
+</div>
+
 <script>
 const GITHUB_OWNER="Tuxixi-Foundation";
 const GITHUB_REPO="tuxixi.com.tr";
 const PHOTOS_DIR="assets/photos";
+const POST_FILE="assets/posts/posts.md";
 const LOGO_FILE="tuxixi-512.png";
 const IMAGE_RE=/\.(png|jpe?g|webp|gif|avif|svg)$/i;
 
 const translations={
-en:{home:"Home",downloadNav:"Download",screenshotsNav:"Screenshots",assetsNav:"Assets",aboutNav:"About",eyebrow:"Open-source terminal for Linux",description:"TUXIXI is a terminal emulator built with Python, GTK4 and VTE. It offers a clean interface for everyday work, with useful shortcuts and customizable colors.",downloadBtn:"Download latest release ↗",aboutTitle:"About",aboutText:"TUXIXI is a simple terminal emulator for Linux. It uses your system shell instead of creating a new one.",featuresTitle:"Features",f1:"Clean, simple interface",f2:"Built with GTK4 and VTE",f3:"Customizable color themes",f4:"Keyboard shortcuts",f5:"Aliases and settings",f6:"Open source",shotsTitle:"Screenshots",shotsLoading:"Loading screenshots...",shotsEmpty:"No screenshots yet.",allShots:"View all assets →",linksTitle:"Links",releaseLink:"→ Downloads",sourceLink:"→ Source code",assetsLink:"→ Assets",issuesLink:"→ Report an issue",docsLink:"→ Documentation",closeBtn:"Close ✕",footer:"TUXIXI — A simple terminal for Linux."},
-az:{home:"Ana səhifə",downloadNav:"Yüklə",screenshotsNav:"Şəkillər",assetsNav:"Assets",aboutNav:"Haqqında",eyebrow:"Linux üçün açıq mənbəli terminal",description:"TUXIXI Python, GTK4 və VTE ilə hazırlanmış terminal emulyatorudur. Gündəlik iş üçün təmiz interfeys, rahat qısayollar və fərdiləşdirilə bilən rənglər təqdim edir.",downloadBtn:"Son buraxılışı yüklə ↗",aboutTitle:"Haqqında",aboutText:"TUXIXI Linux üçün sadə terminal emulyatorudur. Yeni shell yaratmaq əvəzinə sistemindəki shell-dən istifadə edir.",featuresTitle:"İmkanlar",f1:"Sadə və təmiz interfeys",f2:"GTK4 və VTE ilə hazırlanıb",f3:"Dəyişdirilə bilən rəng mövzuları",f4:"Klaviatura qısayolları",f5:"Alias və tənzimləmələr",f6:"Açıq mənbə",shotsTitle:"Ekran görüntüləri",shotsLoading:"Şəkillər yüklənir...",shotsEmpty:"Hələ ekran görüntüsü yoxdur.",allShots:"Bütün assets fayllarına bax →",linksTitle:"Keçidlər",releaseLink:"→ Yükləmələr",sourceLink:"→ Mənbə kodu",assetsLink:"→ Assets",issuesLink:"→ Xəta bildirişi",docsLink:"→ Sənədləşmə",closeBtn:"Bağla ✕",footer:"TUXIXI — Linux üçün sadə terminal."},
-tr:{home:"Ana sayfa",downloadNav:"İndir",screenshotsNav:"Ekran görüntüleri",assetsNav:"Assets",aboutNav:"Hakkında",eyebrow:"Linux için açık kaynaklı terminal",description:"TUXIXI, Python, GTK4 ve VTE ile geliştirilmiş bir terminal emülatörüdür. Günlük kullanım için temiz bir arayüz, kullanışlı kısayollar ve özelleştirilebilir renkler sunar.",downloadBtn:"En son sürümü indir ↗",aboutTitle:"Hakkında",aboutText:"TUXIXI, Linux için sade bir terminal emülatörüdür. Yeni bir shell oluşturmak yerine sisteminizdeki shell'i kullanır.",featuresTitle:"Özellikler",f1:"Temiz ve sade arayüz",f2:"GTK4 ve VTE ile geliştirildi",f3:"Özelleştirilebilir renk temaları",f4:"Klavye kısayolları",f5:"Alias ve ayarlar",f6:"Açık kaynak",shotsTitle:"Ekran görüntüleri",shotsLoading:"Ekran görüntüleri yükleniyor...",shotsEmpty:"Henüz ekran görüntüsü yok.",allShots:"Tüm assets dosyalarını gör →",linksTitle:"Bağlantılar",releaseLink:"→ İndirmeler",sourceLink:"→ Kaynak kodu",assetsLink:"→ Assets",issuesLink:"→ Hata bildir",docsLink:"→ Belgeler",closeBtn:"Kapat ✕",footer:"TUXIXI — Linux için sade bir terminal."}
+en:{home:"Home",downloadNav:"Download",screenshotsNav:"Screenshots",blogNav:"Blog",assetsNav:"Assets",aboutNav:"About",eyebrow:"Open-source terminal for Linux",description:"TUXIXI is a terminal emulator built with Python, GTK4 and VTE. It offers a clean interface for everyday work, with useful shortcuts and customizable colors.",downloadBtn:"Download latest release ↗",aboutTitle:"About",aboutText:"TUXIXI is a simple terminal emulator for Linux. It uses your system shell instead of creating a new one.",featuresTitle:"Features",f1:"Clean, simple interface",f2:"Built with GTK4 and VTE",f3:"Customizable color themes",f4:"Keyboard shortcuts",f5:"Aliases and settings",f6:"Open source",shotsTitle:"Screenshots",shotsLoading:"Loading screenshots...",shotsEmpty:"No screenshots yet.",allShots:"View all assets →",blogTitle:"Blog",postsLoading:"Loading posts...",postsEmpty:"No posts yet.",readMore:"Read →",linksTitle:"Links",releaseLink:"→ Downloads",sourceLink:"→ Source code",issuesLink:"→ Report an issue",docsLink:"→ Documentation",closeBtn:"Close ✕",footer:"TUXIXI — A simple terminal for Linux."},
+az:{home:"Ana səhifə",downloadNav:"Yüklə",screenshotsNav:"Şəkillər",blogNav:"Bloq",assetsNav:"Assets",aboutNav:"Haqqında",eyebrow:"Linux üçün açıq mənbəli terminal",description:"TUXIXI Python, GTK4 və VTE ilə hazırlanmış terminal emulyatorudur. Gündəlik iş üçün təmiz interfeys, rahat qısayollar və fərdiləşdirilə bilən rənglər təqdim edir.",downloadBtn:"Son buraxılışı yüklə ↗",aboutTitle:"Haqqında",aboutText:"TUXIXI Linux üçün sadə terminal emulyatorudur. Yeni shell yaratmaq əvəzinə sistemindəki shell-dən istifadə edir.",featuresTitle:"İmkanlar",f1:"Sadə və təmiz interfeys",f2:"GTK4 və VTE ilə hazırlanıb",f3:"Dəyişdirilə bilən rəng mövzuları",f4:"Klaviatura qısayolları",f5:"Alias və tənzimləmələr",f6:"Açıq mənbə",shotsTitle:"Ekran görüntüləri",shotsLoading:"Şəkillər yüklənir...",shotsEmpty:"Hələ ekran görüntüsü yoxdur.",allShots:"Bütün assets fayllarına bax →",blogTitle:"Bloq və xəbərlər",postsLoading:"Yazılar yüklənir...",postsEmpty:"Hələ yazı yoxdur.",readMore:"Oxu →",linksTitle:"Keçidlər",releaseLink:"→ Yükləmələr",sourceLink:"→ Mənbə kodu",issuesLink:"→ Xəta bildirişi",docsLink:"→ Sənədləşmə",closeBtn:"Bağla ✕",footer:"TUXIXI — Linux üçün sadə terminal."},
+tr:{home:"Ana sayfa",downloadNav:"İndir",screenshotsNav:"Ekran görüntüleri",blogNav:"Blog",assetsNav:"Assets",aboutNav:"Hakkında",eyebrow:"Linux için açık kaynaklı terminal",description:"TUXIXI, Python, GTK4 ve VTE ile geliştirilmiş bir terminal emülatörüdür. Günlük kullanım için temiz bir arayüz, kullanışlı kısayollar ve özelleştirilebilir renkler sunar.",downloadBtn:"En son sürümü indir ↗",aboutTitle:"Hakkında",aboutText:"TUXIXI, Linux için sade bir terminal emülatörüdür. Yeni bir shell oluşturmak yerine sisteminizdeki shell'i kullanır.",featuresTitle:"Özellikler",f1:"Temiz ve sade arayüz",f2:"GTK4 ve VTE ile geliştirildi",f3:"Özelleştirilebilir renk temaları",f4:"Klavye kısayolları",f5:"Alias ve ayarlar",f6:"Açık kaynak",shotsTitle:"Ekran görüntüleri",shotsLoading:"Ekran görüntüleri yükleniyor...",shotsEmpty:"Henüz ekran görüntüsü yok.",allShots:"Tüm assets dosyalarını gör →",blogTitle:"Blog ve haberler",postsLoading:"Yazılar yükleniyor...",postsEmpty:"Henüz yazı yok.",readMore:"Oku →",linksTitle:"Bağlantılar",releaseLink:"→ İndirmeler",sourceLink:"→ Kaynak kodu",issuesLink:"→ Hata bildir",docsLink:"→ Belgeler",closeBtn:"Kapat ✕",footer:"TUXIXI — Linux için sade bir terminal."}
 };
 
 function setLanguage(lang){
@@ -226,7 +258,17 @@ function closeShot(){
   document.getElementById("modalImg").src="";
 }
 document.getElementById("modal").addEventListener("click",e=>{if(e.target.id==="modal")closeShot();});
-document.addEventListener("keydown",e=>{if(e.key==="Escape")closeShot();});
+document.getElementById("postModal").addEventListener("click",e=>{if(e.target.id==="postModal")closePost();});
+document.addEventListener("keydown",e=>{if(e.key==="Escape"){closeShot();closePost();}});
+
+function openPost(html){
+  document.getElementById("postBody").innerHTML=html;
+  document.getElementById("postModal").classList.add("open");
+}
+function closePost(){
+  document.getElementById("postModal").classList.remove("open");
+  document.getElementById("postBody").innerHTML="";
+}
 
 function showEmpty(gallery){
   gallery.innerHTML="";
@@ -271,6 +313,97 @@ async function loadScreenshots(){
   }
 }
 loadScreenshots();
+
+function escHtml(s){
+  return s.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
+}
+function safeUrl(u){
+  return /^(https?:\/\/|\/|assets\/|posts\/)/i.test(u.trim())?u.trim():"#";
+}
+function inlineMd(s){
+  return escHtml(s)
+    .replace(/!\[([^\]]*)\]\(([^)]+)\)/g,(_,a,u)=>`<img alt="${a}" src="${safeUrl(u)}"/>`)
+    .replace(/\[([^\]]+)\]\(([^)]+)\)/g,(_,t,u)=>`<a href="${safeUrl(u)}" rel="noopener" target="_blank">${t}</a>`)
+    .replace(/`([^`]+)`/g,"<code>$1</code>")
+    .replace(/\*\*([^*]+)\*\*/g,"<strong>$1</strong>")
+    .replace(/\*([^*]+)\*/g,"<em>$1</em>");
+}
+function renderMarkdown(md){
+  const lines=md.replace(/\r\n/g,"\n").split("\n");
+  let out="",inCode=false,inList=false;
+  const closeList=()=>{if(inList){out+="</ul>";inList=false;}};
+  for(const line of lines){
+    if(line.trim().startsWith("```")){
+      closeList();
+      out+=inCode?"</code></pre>":"<pre><code>";
+      inCode=!inCode;
+      continue;
+    }
+    if(inCode){out+=escHtml(line)+"\n";continue;}
+    const t=line.trim();
+    if(!t){closeList();continue;}
+    if(/^###\s+/.test(t)){closeList();out+=`<h3>${inlineMd(t.slice(4))}</h3>`;continue;}
+    if(/^##\s+/.test(t)){closeList();out+=`<h2>${inlineMd(t.slice(3))}</h2>`;continue;}
+    if(/^#\s+/.test(t)){closeList();out+=`<h1>${inlineMd(t.slice(2))}</h1>`;continue;}
+    if(/^[-*]\s+/.test(t)){
+      if(!inList){out+="<ul>";inList=true;}
+      out+=`<li>${inlineMd(t.slice(2))}</li>`;
+      continue;
+    }
+    closeList();
+    out+=`<p>${inlineMd(t)}</p>`;
+  }
+  if(inCode)out+="</code></pre>";
+  closeList();
+  return out;
+}
+function parsePost(md,index){
+  const lines=md.replace(/\r\n/g,"\n").split("\n").map(l=>l.trim());
+  const h1=lines.find(l=>/^#\s+/.test(l));
+  const title=h1?h1.replace(/^#\s+/,""):"Post #"+(index+1);
+  const date=lines.find(l=>/^\d{4}-\d{2}-\d{2}$/.test(l))||"";
+  const bodyLines=lines.filter(l=>l&&l!==h1&&l!==date&&!l.startsWith("#")&&!l.startsWith("```")&&!l.startsWith("!["));
+  const excerpt=(bodyLines[0]||"").replace(/^[-*]\s+/,"").replace(/[*`[\]()]/g,"");
+  return{title,date,excerpt,html:renderMarkdown(md)};
+}
+function showEmptyPosts(box){
+  box.innerHTML="";
+  const p=document.createElement("p");
+  p.className="muted";
+  p.dataset.i="postsEmpty";
+  p.textContent=(translations[document.documentElement.lang]||translations.en).postsEmpty;
+  box.appendChild(p);
+}
+async function loadPosts(){
+  const box=document.getElementById("posts");
+  try{
+    let res=await fetch(POST_FILE,{cache:"no-store"});
+    if(!res.ok)res=await fetch(`https://raw.githubusercontent.com/${GITHUB_OWNER}/${GITHUB_REPO}/main/${POST_FILE}`,{cache:"no-store"});
+    if(!res.ok)throw new Error("HTTP "+res.status);
+    const raw=(await res.text()).trim();
+    if(!raw){showEmptyPosts(box);return;}
+    const chunks=raw.replace(/\r\n/g,"\n").split(/\n\s*---+\s*\n/).map(s=>s.trim()).filter(Boolean);
+    const posts=chunks.map((c,i)=>parsePost(c,i));
+    if(!posts.length){showEmptyPosts(box);return;}
+    box.innerHTML="";
+    const dict=translations[document.documentElement.lang]||translations.en;
+    posts.forEach(post=>{
+      const btn=document.createElement("button");
+      btn.type="button";
+      btn.className="post-card";
+      btn.onclick=()=>openPost(post.html);
+      if(post.date){const d=document.createElement("span");d.className="post-date";d.textContent=post.date;btn.appendChild(d);}
+      const t=document.createElement("span");t.className="post-title";t.textContent=post.title;btn.appendChild(t);
+      if(post.excerpt){const ex=document.createElement("span");ex.className="post-excerpt";ex.textContent=post.excerpt;btn.appendChild(ex);}
+      const more=document.createElement("span");more.className="post-more";more.dataset.i="readMore";more.textContent=dict.readMore;btn.appendChild(more);
+      box.appendChild(btn);
+    });
+  }catch(e){
+    console.error("Posts load failed:",e);
+    showEmptyPosts(box);
+  }
+}
+loadPosts();
 </script>
 </body>
 </html>
