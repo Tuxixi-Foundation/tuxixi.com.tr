@@ -123,7 +123,7 @@ footer{border-top:1px solid var(--line);padding:18px 0;font-size:.82rem;color:va
 <a data-i="aboutNav" href="#about">About</a>
 <a href="https://github.com/Tuxixi-project/TUXIXI-Terminal" rel="noopener" target="_blank">GitHub</a>
 </div>
-<select aria-label="Language" class="setting" id="language"><option value="en">EN</option><option value="az">AZ</option><option value="tr">TR</option></select>
+<select aria-label="Language" class="setting" id="language"><option value="en">EN</option><option value="az">AZ</option><option value="tr">TR</option><option value="es">ES</option><option value="fr">FR</option></select>
 <select aria-label="Color theme" class="setting" id="theme"><option value="light">Light</option><option selected value="dark">Dark</option></select>
 </div>
 </nav></header>
@@ -212,9 +212,11 @@ const LOGO_FILE="tuxixi-512.png";
 const IMAGE_RE=/\.(png|jpe?g|webp|gif|avif|svg)$/i;
 
 const translations={
-en:{home:"Home",downloadNav:"Download",screenshotsNav:"Screenshots",blogNav:"Blog",assetsNav:"Assets",aboutNav:"About",eyebrow:"Open-source terminal for Linux",description:"TUXIXI is a terminal emulator built with Python, GTK4 and VTE. It offers a clean interface for everyday work, with useful shortcuts and customizable colors.",downloadBtn:"Download latest release ↗",aboutTitle:"About",aboutText:"TUXIXI is a simple terminal emulator for Linux. It uses your system shell instead of creating a new one.",featuresTitle:"Features",f1:"Clean, simple interface",f2:"Built with GTK4 and VTE",f3:"Customizable color themes",f4:"Keyboard shortcuts",f5:"Aliases and settings",f6:"Open source",shotsTitle:"Screenshots",shotsLoading:"Loading screenshots...",shotsEmpty:"No screenshots yet.",allShots:"View all assets →",blogTitle:"Blog",postsLoading:"Loading posts...",postsEmpty:"No posts yet.",readMore:"Read →",linksTitle:"Links",releaseLink:"→ Downloads",sourceLink:"→ Source code",issuesLink:"→ Report an issue",docsLink:"→ Documentation",closeBtn:"Close ✕",footer:"TUXIXI — A simple terminal for Linux."},
-az:{home:"Ana səhifə",downloadNav:"Yüklə",screenshotsNav:"Şəkillər",blogNav:"Bloq",assetsNav:"Assets",aboutNav:"Haqqında",eyebrow:"Linux üçün açıq mənbəli terminal",description:"TUXIXI Python, GTK4 və VTE ilə hazırlanmış terminal emulyatorudur. Gündəlik iş üçün təmiz interfeys, rahat qısayollar və fərdiləşdirilə bilən rənglər təqdim edir.",downloadBtn:"Son buraxılışı yüklə ↗",aboutTitle:"Haqqında",aboutText:"TUXIXI Linux üçün sadə terminal emulyatorudur. Yeni shell yaratmaq əvəzinə sistemindəki shell-dən istifadə edir.",featuresTitle:"İmkanlar",f1:"Sadə və təmiz interfeys",f2:"GTK4 və VTE ilə hazırlanıb",f3:"Dəyişdirilə bilən rəng mövzuları",f4:"Klaviatura qısayolları",f5:"Alias və tənzimləmələr",f6:"Açıq mənbə",shotsTitle:"Ekran görüntüləri",shotsLoading:"Şəkillər yüklənir...",shotsEmpty:"Hələ ekran görüntüsü yoxdur.",allShots:"Bütün assets fayllarına bax →",blogTitle:"Bloq və xəbərlər",postsLoading:"Yazılar yüklənir...",postsEmpty:"Hələ yazı yoxdur.",readMore:"Oxu →",linksTitle:"Keçidlər",releaseLink:"→ Yükləmələr",sourceLink:"→ Mənbə kodu",issuesLink:"→ Xəta bildirişi",docsLink:"→ Sənədləşmə",closeBtn:"Bağla ✕",footer:"TUXIXI — Linux üçün sadə terminal."},
-tr:{home:"Ana sayfa",downloadNav:"İndir",screenshotsNav:"Ekran görüntüleri",blogNav:"Blog",assetsNav:"Assets",aboutNav:"Hakkında",eyebrow:"Linux için açık kaynaklı terminal",description:"TUXIXI, Python, GTK4 ve VTE ile geliştirilmiş bir terminal emülatörüdür. Günlük kullanım için temiz bir arayüz, kullanışlı kısayollar ve özelleştirilebilir renkler sunar.",downloadBtn:"En son sürümü indir ↗",aboutTitle:"Hakkında",aboutText:"TUXIXI, Linux için sade bir terminal emülatörüdür. Yeni bir shell oluşturmak yerine sisteminizdeki shell'i kullanır.",featuresTitle:"Özellikler",f1:"Temiz ve sade arayüz",f2:"GTK4 ve VTE ile geliştirildi",f3:"Özelleştirilebilir renk temaları",f4:"Klavye kısayolları",f5:"Alias ve ayarlar",f6:"Açık kaynak",shotsTitle:"Ekran görüntüleri",shotsLoading:"Ekran görüntüleri yükleniyor...",shotsEmpty:"Henüz ekran görüntüsü yok.",allShots:"Tüm assets dosyalarını gör →",blogTitle:"Blog ve haberler",postsLoading:"Yazılar yükleniyor...",postsEmpty:"Henüz yazı yok.",readMore:"Oku →",linksTitle:"Bağlantılar",releaseLink:"→ İndirmeler",sourceLink:"→ Kaynak kodu",issuesLink:"→ Hata bildir",docsLink:"→ Belgeler",closeBtn:"Kapat ✕",footer:"TUXIXI — Linux için sade bir terminal."}
+en:{home:"Home",downloadNav:"Download",screenshotsNav:"Screenshots",blogNav:"Blog",assetsNav:"Assets",aboutNav:"About",eyebrow:"Open-source terminal for Linux",description:"TUXIXI is a terminal emulator built with Python, GTK4 and VTE. It offers a clean interface for everyday work, with useful shortcuts and customizable colors.",downloadBtn:"Download latest release ↗",aboutTitle:"About",aboutText:"TUXIXI is a simple terminal emulator for Linux. It uses your system shell instead of creating a new one.",featuresTitle:"Features",f1:"Clean, simple interface",f2:"Built with GTK4 and VTE",f3:"Customizable color themes",f4:"Keyboard shortcuts",f5:"Aliases and settings",f6:"Open source",shotsTitle:"Screenshots",shotsLoading:"Loading screenshots...",shotsEmpty:"No screenshots yet.",allShots:"View all assets →",blogTitle:"Blog",postsLoading:"Loading posts...",postsEmpty:"No posts yet.",translating:"Translating...",readMore:"Read →",linksTitle:"Links",releaseLink:"→ Downloads",sourceLink:"→ Source code",issuesLink:"→ Report an issue",docsLink:"→ Documentation",closeBtn:"Close ✕",footer:"TUXIXI — A simple terminal for Linux."},
+az:{home:"Ana səhifə",downloadNav:"Yüklə",screenshotsNav:"Şəkillər",blogNav:"Bloq",assetsNav:"Assets",aboutNav:"Haqqında",eyebrow:"Linux üçün açıq mənbəli terminal",description:"TUXIXI Python, GTK4 və VTE ilə hazırlanmış terminal emulyatorudur. Gündəlik iş üçün təmiz interfeys, rahat qısayollar və fərdiləşdirilə bilən rənglər təqdim edir.",downloadBtn:"Son buraxılışı yüklə ↗",aboutTitle:"Haqqında",aboutText:"TUXIXI Linux üçün sadə terminal emulyatorudur. Yeni shell yaratmaq əvəzinə sistemindəki shell-dən istifadə edir.",featuresTitle:"İmkanlar",f1:"Sadə və təmiz interfeys",f2:"GTK4 və VTE ilə hazırlanıb",f3:"Dəyişdirilə bilən rəng mövzuları",f4:"Klaviatura qısayolları",f5:"Alias və tənzimləmələr",f6:"Açıq mənbə",shotsTitle:"Ekran görüntüləri",shotsLoading:"Şəkillər yüklənir...",shotsEmpty:"Hələ ekran görüntüsü yoxdur.",allShots:"Bütün assets fayllarına bax →",blogTitle:"Bloq və xəbərlər",postsLoading:"Yazılar yüklənir...",postsEmpty:"Hələ yazı yoxdur.",translating:"Tərcümə olunur...",readMore:"Oxu →",linksTitle:"Keçidlər",releaseLink:"→ Yükləmələr",sourceLink:"→ Mənbə kodu",issuesLink:"→ Xəta bildirişi",docsLink:"→ Sənədləşmə",closeBtn:"Bağla ✕",footer:"TUXIXI — Linux üçün sadə terminal."},
+tr:{home:"Ana sayfa",downloadNav:"İndir",screenshotsNav:"Ekran görüntüleri",blogNav:"Blog",assetsNav:"Assets",aboutNav:"Hakkında",eyebrow:"Linux için açık kaynaklı terminal",description:"TUXIXI, Python, GTK4 ve VTE ile geliştirilmiş bir terminal emülatörüdür. Günlük kullanım için temiz bir arayüz, kullanışlı kısayollar ve özelleştirilebilir renkler sunar.",downloadBtn:"En son sürümü indir ↗",aboutTitle:"Hakkında",aboutText:"TUXIXI, Linux için sade bir terminal emülatörüdür. Yeni bir shell oluşturmak yerine sisteminizdeki shell'i kullanır.",featuresTitle:"Özellikler",f1:"Temiz ve sade arayüz",f2:"GTK4 ve VTE ile geliştirildi",f3:"Özelleştirilebilir renk temaları",f4:"Klavye kısayolları",f5:"Alias ve ayarlar",f6:"Açık kaynak",shotsTitle:"Ekran görüntüleri",shotsLoading:"Ekran görüntüleri yükleniyor...",shotsEmpty:"Henüz ekran görüntüsü yok.",allShots:"Tüm assets dosyalarını gör →",blogTitle:"Blog ve haberler",postsLoading:"Yazılar yükleniyor...",postsEmpty:"Henüz yazı yok.",translating:"Çevriliyor...",readMore:"Oku →",linksTitle:"Bağlantılar",releaseLink:"→ İndirmeler",sourceLink:"→ Kaynak kodu",issuesLink:"→ Hata bildir",docsLink:"→ Belgeler",closeBtn:"Kapat ✕",footer:"TUXIXI — Linux için sade bir terminal."},
+es:{home:"Inicio",downloadNav:"Descargar",screenshotsNav:"Capturas",blogNav:"Blog",assetsNav:"Assets",aboutNav:"Acerca de",eyebrow:"Terminal de código abierto para Linux",description:"TUXIXI es un emulador de terminal creado con Python, GTK4 y VTE. Ofrece una interfaz limpia para el trabajo diario, con atajos útiles y colores personalizables.",downloadBtn:"Descargar última versión ↗",aboutTitle:"Acerca de",aboutText:"TUXIXI es un emulador de terminal sencillo para Linux. Utiliza el shell de tu sistema en lugar de crear uno nuevo.",featuresTitle:"Características",f1:"Interfaz limpia y sencilla",f2:"Creado con GTK4 y VTE",f3:"Temas de color personalizables",f4:"Atajos de teclado",f5:"Alias y configuración",f6:"Código abierto",shotsTitle:"Capturas",shotsLoading:"Cargando capturas...",shotsEmpty:"Aún no hay capturas.",allShots:"Ver todos los assets →",blogTitle:"Blog y noticias",postsLoading:"Cargando publicaciones...",postsEmpty:"Aún no hay publicaciones.",translating:"Traduciendo...",readMore:"Leer →",linksTitle:"Enlaces",releaseLink:"→ Descargas",sourceLink:"→ Código fuente",issuesLink:"→ Reportar un error",docsLink:"→ Documentación",closeBtn:"Cerrar ✕",footer:"TUXIXI — Una terminal sencilla para Linux."},
+fr:{home:"Accueil",downloadNav:"Télécharger",screenshotsNav:"Captures",blogNav:"Blog",assetsNav:"Assets",aboutNav:"À propos",eyebrow:"Terminal open-source pour Linux",description:"TUXIXI est un émulateur de terminal conçu avec Python, GTK4 et VTE. Il offre une interface épurée pour le travail quotidien, avec des raccourcis pratiques et des couleurs personnalisables.",downloadBtn:"Télécharger la dernière version ↗",aboutTitle:"À propos",aboutText:"TUXIXI est un émulateur de terminal simple pour Linux. Il utilise le shell de votre système au lieu d'en créer un nouveau.",featuresTitle:"Fonctionnalités",f1:"Interface simple et épurée",f2:"Conçu avec GTK4 et VTE",f3:"Thèmes de couleurs personnalisables",f4:"Raccourcis clavier",f5:"Alias et paramètres",f6:"Open source",shotsTitle:"Captures d'écran",shotsLoading:"Chargement des captures...",shotsEmpty:"Aucune capture pour le moment.",allShots:"Voir tous les assets →",blogTitle:"Blog et actualités",postsLoading:"Chargement des articles...",postsEmpty:"Aucun article pour le moment.",translating:"Traduction en cours...",readMore:"Lire →",linksTitle:"Liens",releaseLink:"→ Téléchargements",sourceLink:"→ Code source",issuesLink:"→ Signaler un problème",docsLink:"→ Documentation",closeBtn:"Fermer ✕",footer:"TUXIXI — Un terminal simple pour Linux."}
 };
 
 function setLanguage(lang){
@@ -391,26 +393,79 @@ async function getPostFileDate(){
 }
 let allPosts=[];
 let postFallbackDate="";
+let renderSeq=0;
 const trCache=new Map();
 
-async function translateText(text,lang){
-  if(!text||!text.trim())return text;
-  const key=lang+"::"+text;
+function cacheGet(key){
   if(trCache.has(key))return trCache.get(key);
   try{
-    const url=`https://translate.googleapis.com/translate_a/single?client=gtx&sl=auto&tl=${encodeURIComponent(lang)}&dt=t&q=${encodeURIComponent(text)}`;
-    const r=await fetch(url);
-    if(!r.ok)return text;
-    const data=await r.json();
-    const out=Array.isArray(data&&data[0])?data[0].map(p=>p[0]||"").join(""):text;
-    trCache.set(key,out||text);
-    return out||text;
-  }catch{return text;}
+    const v=sessionStorage.getItem("tuxtr:"+key);
+    if(v!==null){trCache.set(key,v);return v;}
+  }catch{}
+  return null;
+}
+function cacheSet(key,val){
+  trCache.set(key,val);
+  try{sessionStorage.setItem("tuxtr:"+key,val);}catch{}
+}
+
+async function googleTranslate(text,lang){
+  const url=`https://translate.googleapis.com/translate_a/single?client=gtx&sl=auto&tl=${encodeURIComponent(lang)}&dt=t&q=${encodeURIComponent(text)}`;
+  const r=await fetch(url);
+  if(!r.ok)throw new Error("HTTP "+r.status);
+  const data=await r.json();
+  return Array.isArray(data&&data[0])?data[0].map(p=>p[0]||"").join(""):text;
+}
+
+async function translateText(text,lang){
+  const clean=(text||"").replace(/\s+/g," ").trim();
+  if(!clean)return text||"";
+  const key=lang+"::"+clean;
+  const hit=cacheGet(key);
+  if(hit!==null)return hit;
+  try{
+    const out=await googleTranslate(clean,lang);
+    const val=(out||clean).trim();
+    cacheSet(key,val);
+    return val;
+  }catch{return clean;}
+}
+
+async function translateBatch(texts,lang){
+  const cleaned=texts.map(t=>(t||"").replace(/\s+/g," ").trim());
+  const missingIdx=[];
+  cleaned.forEach((t,i)=>{if(t&&cacheGet(lang+"::"+t)===null)missingIdx.push(i);});
+  let chunk=[];
+  const flush=async()=>{
+    if(!chunk.length)return;
+    const batch=chunk;
+    chunk=[];
+    const joined=batch.map(i=>cleaned[i]).join("\n");
+    try{
+      const translated=await googleTranslate(joined,lang);
+      const parts=translated.split("\n").map(s=>s.trim());
+      if(parts.length===batch.length){
+        batch.forEach((idx,j)=>cacheSet(lang+"::"+cleaned[idx],parts[j]||cleaned[idx]));
+        return;
+      }
+    }catch{}
+    for(const idx of batch){await translateText(cleaned[idx],lang);}
+  };
+  let len=0;
+  for(const idx of missingIdx){
+    const s=cleaned[idx];
+    if(chunk.length&&(len+s.length+1>1400||chunk.length>=25)){await flush();len=0;}
+    chunk.push(idx);
+    len+=s.length+1;
+  }
+  await flush();
+  return cleaned.map(t=>t?(cacheGet(lang+"::"+t)||t):"");
 }
 
 async function translateHtml(html,lang){
   const key="html::"+lang+"::"+html;
-  if(trCache.has(key))return trCache.get(key);
+  const hit=cacheGet(key);
+  if(hit!==null)return hit;
   const tpl=document.createElement("div");
   tpl.innerHTML=html;
   const walker=document.createTreeWalker(tpl,NodeFilter.SHOW_TEXT);
@@ -421,17 +476,23 @@ async function translateHtml(html,lang){
     if(n.parentElement&&n.parentElement.closest("code,pre"))continue;
     nodes.push(n);
   }
-  await Promise.all(nodes.map(async node=>{
-    node.nodeValue=await translateText(node.nodeValue,lang);
-  }));
+  const translated=await translateBatch(nodes.map(node=>node.nodeValue),lang);
+  nodes.forEach((node,i)=>{
+    const lead=(node.nodeValue.match(/^\s*/)||{0:""})[0];
+    const trail=(node.nodeValue.match(/\s*$/)||{0:""})[0];
+    node.nodeValue=lead+translated[i]+trail;
+  });
   const res=tpl.innerHTML;
-  trCache.set(key,res);
+  cacheSet(key,res);
   return res;
 }
 
 async function openTranslatedPost(post){
   const lang=document.documentElement.lang||"en";
-  openPost(post.html);
+  const dict=translations[lang]||translations.en;
+  const cached=cacheGet("html::"+lang+"::"+post.html);
+  if(cached!==null){openPost(cached);return;}
+  openPost(`<p class="muted">${escHtml(dict.translating)}</p>`);
   const translated=await translateHtml(post.html,lang);
   if(document.getElementById("postModal").classList.contains("open")){
     document.getElementById("postBody").innerHTML=translated;
@@ -441,23 +502,28 @@ async function openTranslatedPost(post){
 async function renderPosts(lang){
   const box=document.getElementById("posts");
   if(!allPosts.length)return;
+  const seq=++renderSeq;
   const target=lang||document.documentElement.lang||"en";
   const dict=translations[target]||translations.en;
+  box.innerHTML=`<p class="muted" data-i="postsLoading">${escHtml(dict.postsLoading)}</p>`;
+  const flat=[];
+  allPosts.forEach(p=>{flat.push(p.title);flat.push(p.excerpt);});
+  const translated=await translateBatch(flat,target);
+  if(seq!==renderSeq)return;
   box.innerHTML="";
-  allPosts.forEach(post=>{
+  allPosts.forEach((post,i)=>{
+    const trTitle=translated[i*2]||post.title;
+    const trExcerpt=translated[i*2+1]||post.excerpt;
     const btn=document.createElement("button");
     btn.type="button";
     btn.className="post-card";
     btn.onclick=()=>openTranslatedPost(post);
     const shownDate=post.date||postFallbackDate;
     if(shownDate){const d=document.createElement("span");d.className="post-date";d.textContent=shownDate;btn.appendChild(d);}
-    const t=document.createElement("span");t.className="post-title";t.textContent=post.title;btn.appendChild(t);
-    let ex=null;
-    if(post.excerpt){ex=document.createElement("span");ex.className="post-excerpt";ex.textContent=post.excerpt;btn.appendChild(ex);}
+    const t=document.createElement("span");t.className="post-title";t.textContent=trTitle;btn.appendChild(t);
+    if(trExcerpt){const ex=document.createElement("span");ex.className="post-excerpt";ex.textContent=trExcerpt;btn.appendChild(ex);}
     const more=document.createElement("span");more.className="post-more";more.dataset.i="readMore";more.textContent=dict.readMore;btn.appendChild(more);
     box.appendChild(btn);
-    translateText(post.title,target).then(v=>{if((document.documentElement.lang||"en")===target)t.textContent=v;});
-    if(ex)translateText(post.excerpt,target).then(v=>{if((document.documentElement.lang||"en")===target)ex.textContent=v;});
   });
 }
 
