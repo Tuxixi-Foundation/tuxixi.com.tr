@@ -68,11 +68,12 @@ section{padding:36px 0;border-top:1px solid var(--line)}
 .posts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:16px}
 .post-card{display:flex;flex-direction:column;gap:8px;width:100%;padding:16px;text-align:left;background:var(--panel);border:1px solid var(--line);color:var(--text);cursor:pointer;border-radius:4px;transition:border-color .15s,transform .15s}
 .post-card:hover{border-color:var(--accent);transform:translateY(-2px)}
-.post-date{font-size:.78rem;color:var(--muted)}
+.post-date{font-size:.72rem;color:var(--muted);opacity:.8}
 .post-title{font-size:1rem;font-weight:500;color:var(--text)}
 .post-excerpt{font-size:.84rem;color:var(--muted);line-height:1.5;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
 .post-more{margin-top:auto;padding-top:4px;font-size:.82rem;color:var(--accent)}
 .post-box{width:min(760px,100%);max-height:84vh;overflow:auto;background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:26px 24px;color:var(--text)}
+.post-box .post-date{font-size:.72rem;margin:-2px 0 12px}
 .post-box h1,.post-box h2,.post-box h3{margin:16px 0 8px;font-weight:500}
 .post-box h1{font-size:1.5rem;margin-top:4px}
 .post-box h2{font-size:1.2rem}
@@ -331,6 +332,7 @@ function inlineMd(s){
     .replace(/\*\*([^*]+)\*\*/g,"<strong>$1</strong>")
     .replace(/\*([^*]+)\*/g,"<em>$1</em>");
 }
+const DATE_RE=/^(?:(?:tarix|tarih|date)\s*:\s*)?[*_]?(\d{4}[-./]\d{1,2}[-./]\d{1,2}|\d{1,2}[-./]\d{1,2}[-./]\d{4})[*_]?$/i;
 function renderMarkdown(md){
   const lines=md.replace(/\r\n/g,"\n").split("\n");
   let out="",inCode=false,inList=false;
@@ -345,6 +347,7 @@ function renderMarkdown(md){
     if(inCode){out+=escHtml(line)+"\n";continue;}
     const t=line.trim();
     if(!t){closeList();continue;}
+    if(DATE_RE.test(t)){closeList();out+=`<p class="post-date">${escHtml(t.match(DATE_RE)[1])}</p>`;continue;}
     if(/^###\s+/.test(t)){closeList();out+=`<h3>${inlineMd(t.slice(4))}</h3>`;continue;}
     if(/^##\s+/.test(t)){closeList();out+=`<h2>${inlineMd(t.slice(3))}</h2>`;continue;}
     if(/^#\s+/.test(t)){closeList();out+=`<h1>${inlineMd(t.slice(2))}</h1>`;continue;}
@@ -360,7 +363,6 @@ function renderMarkdown(md){
   closeList();
   return out;
 }
-const DATE_RE=/^(?:(?:tarix|tarih|date)\s*:\s*)?[*_]?(\d{4}[-./]\d{1,2}[-./]\d{1,2}|\d{1,2}[-./]\d{1,2}[-./]\d{4})[*_]?$/i;
 function parsePost(md,index){
   const lines=md.replace(/\r\n/g,"\n").split("\n").map(l=>l.trim());
   const h1=lines.find(l=>/^#\s+/.test(l));
@@ -379,20 +381,7 @@ function showEmptyPosts(box){
   p.textContent=(translations[document.documentElement.lang]||translations.en).postsEmpty;
   box.appendChild(p);
 }
-async function getPostFileDate(){
-  try{
-    const r=await fetch(`https://api.github.com/repos/${GITHUB_OWNER}/${GITHUB_REPO}/commits?path=${encodeURIComponent(POST_FILE)}&per_page=1`,{cache:"no-store"});
-    if(!r.ok)return "";
-    const data=await r.json();
-    const iso=data&&data[0]&&data[0].commit&&data[0].commit.committer&&data[0].commit.committer.date;
-    if(!iso)return "";
-    const d=new Date(iso);
-    const pad=n=>String(n).padStart(2,"0");
-    return `${pad(d.getDate())}.${pad(d.getMonth()+1)}.${d.getFullYear()}`;
-  }catch{return "";}
-}
 let allPosts=[];
-let postFallbackDate="";
 let renderSeq=0;
 const trCache=new Map();
 
@@ -473,7 +462,7 @@ async function translateHtml(html,lang){
   let n;
   while((n=walker.nextNode())){
     if(!n.nodeValue.trim())continue;
-    if(n.parentElement&&n.parentElement.closest("code,pre"))continue;
+    if(n.parentElement&&n.parentElement.closest("code,pre,.post-date"))continue;
     nodes.push(n);
   }
   const translated=await translateBatch(nodes.map(node=>node.nodeValue),lang);
@@ -518,8 +507,7 @@ async function renderPosts(lang){
     btn.type="button";
     btn.className="post-card";
     btn.onclick=()=>openTranslatedPost(post);
-    const shownDate=post.date||postFallbackDate;
-    if(shownDate){const d=document.createElement("span");d.className="post-date";d.textContent=shownDate;btn.appendChild(d);}
+    if(post.date){const d=document.createElement("span");d.className="post-date";d.textContent=post.date;btn.appendChild(d);}
     const t=document.createElement("span");t.className="post-title";t.textContent=trTitle;btn.appendChild(t);
     if(trExcerpt){const ex=document.createElement("span");ex.className="post-excerpt";ex.textContent=trExcerpt;btn.appendChild(ex);}
     const more=document.createElement("span");more.className="post-more";more.dataset.i="readMore";more.textContent=dict.readMore;btn.appendChild(more);
@@ -530,11 +518,7 @@ async function renderPosts(lang){
 async function loadPosts(){
   const box=document.getElementById("posts");
   try{
-    let [res,fallbackDate]=await Promise.all([
-      fetch(POST_FILE,{cache:"no-store"}),
-      getPostFileDate()
-    ]);
-    postFallbackDate=fallbackDate;
+    let res=await fetch(POST_FILE,{cache:"no-store"});
     if(!res.ok)res=await fetch(`https://raw.githubusercontent.com/${GITHUB_OWNER}/${GITHUB_REPO}/main/${POST_FILE}`,{cache:"no-store"});
     if(!res.ok)throw new Error("HTTP "+res.status);
     const raw=(await res.text()).trim();
