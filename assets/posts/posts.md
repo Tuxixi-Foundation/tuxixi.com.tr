@@ -21,3 +21,8 @@ Tuxixi Terminal v2.1.2 artık yayında!
 Tuxixi Terminal v2.3.0 artık yayında!
 
 19.12.2026
+
+
+Tuxixi Terminal v2.4.1 artık yayında!(2026'nın Son Sürümü :D)
+
+19.31.2026
