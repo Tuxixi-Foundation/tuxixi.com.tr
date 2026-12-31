@@ -61,6 +61,15 @@ section{padding:36px 0;border-top:1px solid var(--line)}
 .section-head h2{margin:0}
 .textlink{text-decoration:none;font-size:.88rem}
 .textlink:hover{text-decoration:underline}
+.install-list{display:flex;flex-direction:column;gap:14px;margin-top:16px}
+.cmd-card{background:var(--panel);border:1px solid var(--line);border-radius:5px;overflow:hidden}
+.cmd-head{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 14px;border-bottom:1px solid var(--line)}
+.cmd-title{font-size:.86rem;font-weight:500;color:var(--text)}
+.cmd-card pre{margin:0;padding:14px;overflow-x:auto;font-size:.82rem;line-height:1.65;white-space:pre}
+.copy-btn{background:var(--bg);color:var(--text);border:1px solid var(--line);border-radius:4px;padding:4px 10px;font-size:.78rem;cursor:pointer;transition:border-color .15s,color .15s}
+.copy-btn:hover{border-color:var(--accent);color:var(--accent)}
+.copy-btn.copied{border-color:var(--accent);background:var(--accent);color:var(--accent-text)}
+.install-foot{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:14px;font-size:.84rem}
 .gallery{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:16px}
 .shot{display:block;width:100%;padding:0;overflow:hidden;background:var(--panel);border:1px solid var(--line);color:var(--text);cursor:pointer;border-radius:4px;transition:border-color .15s,transform .15s}
 .shot:hover{border-color:var(--accent);transform:translateY(-2px)}
@@ -147,7 +156,7 @@ body::after{-webkit-mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.
 <a data-i="supportersNav" href="#supporters">Supporters</a>
 <a data-i="assetsNav" href="https://assets.tuxixi.com.tr/" rel="noopener" target="_blank">Assets</a>
 <a data-i="aboutNav" href="#about">About</a>
-<a href="https://github.com/Tuxixi-project/TUXIXI-Terminal" rel="noopener" target="_blank">GitHub</a>
+<a href="https://github.com/Tuxixi-Foundation/TUXIXI-Terminal" rel="noopener" target="_blank">GitHub</a>
 </div>
 <select aria-label="Language" class="setting" id="language"><option value="en">EN</option><option value="az">AZ</option><option value="tr">TR</option><option value="es">ES</option><option value="fr">FR</option></select>
 <select aria-label="Color theme" class="setting" id="theme"><option value="light">Light</option><option selected value="dark">Dark</option></select>
@@ -160,9 +169,9 @@ body::after{-webkit-mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.
 <div class="eyebrow" data-i="eyebrow">Open-source terminal for Linux</div>
 <h1>TUXIXI<span>.</span></h1>
 <p data-i="description">TUXIXI is a terminal emulator built with Python, GTK4 and VTE. It offers a clean interface for everyday work, with useful shortcuts and customizable colors.</p>
-<div class="actions" id="download">
-<a class="btn primary" data-i="downloadBtn" href="https://github.com/Tuxixi-project/TUXIXI-Terminal/releases" rel="noopener" target="_blank">Download latest release ↗</a>
-<a class="btn plain" href="https://github.com/Tuxixi-project/TUXIXI-Terminal" rel="noopener" target="_blank">GitHub →</a>
+<div class="actions">
+<a class="btn primary" data-i="downloadBtn" href="#download">Download / Install</a>
+<a class="btn plain" href="https://github.com/Tuxixi-Foundation/TUXIXI-Terminal" rel="noopener" target="_blank">GitHub →</a>
 </div>
 <p class="muted">Linux · Open source · Python · GTK4 · VTE · GNU GPL v3.0</p>
 </div>
@@ -178,21 +187,21 @@ body::after{-webkit-mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.
 <div>
 <h2 data-i="featuresTitle">Features</h2>
 <ul class="featurelist">
-<li data-i="f1">Clean, simple interface</li>
+<li data-i="f1">Minimal &amp; Classic tab bar</li>
 <li data-i="f2">Built with GTK4 and VTE</li>
-<li data-i="f3">Customizable color themes</li>
-<li data-i="f4">Keyboard shortcuts</li>
-<li data-i="f5">Aliases and settings</li>
-<li data-i="f6">Open source</li>
+<li data-i="f3">19 themes, Custom Studio &amp; Blur/Glass</li>
+<li data-i="f4">Split panes &amp; keyboard shortcuts</li>
+<li data-i="f5">Official GPG-signed repos (pacman, apt, dnf)</li>
+<li data-i="f6">Open source (GPL-3.0)</li>
 </ul>
 </div>
 <div>
 <h2 data-i="linksTitle">Links</h2>
 <ul class="linklist">
-<li><a data-i="releaseLink" href="https://github.com/Tuxixi-project/TUXIXI-Terminal/releases" rel="noopener" target="_blank">→ Downloads</a></li>
-<li><a data-i="sourceLink" href="https://github.com/Tuxixi-project/TUXIXI-Terminal" rel="noopener" target="_blank">→ Source code</a></li>
-<li><a data-i="issuesLink" href="https://github.com/Tuxixi-project/TUXIXI-Terminal/issues" rel="noopener" target="_blank">→ Report an issue</a></li>
-<li><a data-i="docsLink" href="https://github.com/Tuxixi-project/TUXIXI-Terminal/blob/main/README.md" rel="noopener" target="_blank">→ Documentation</a></li>
+<li><a data-i="releaseLink" href="https://github.com/Tuxixi-Foundation/TUXIXI-Terminal/releases" rel="noopener" target="_blank">→ Releases</a></li>
+<li><a data-i="sourceLink" href="https://github.com/Tuxixi-Foundation/TUXIXI-Terminal" rel="noopener" target="_blank">→ Source code</a></li>
+<li><a data-i="issuesLink" href="https://github.com/Tuxixi-Foundation/TUXIXI-Terminal/issues" rel="noopener" target="_blank">→ Report an issue</a></li>
+<li><a data-i="docsLink" href="https://github.com/Tuxixi-Foundation/TUXIXI-Terminal/blob/main/README.md" rel="noopener" target="_blank">→ Documentation</a></li>
 </ul>
 </div>
 </div>
@@ -204,6 +213,70 @@ body::after{-webkit-mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.
 <a class="textlink" data-i="allShots" href="https://assets.tuxixi.com.tr/" rel="noopener" target="_blank">View all assets →</a>
 </div>
 <div class="gallery" id="gallery"><p class="muted" data-i="shotsLoading">Loading screenshots...</p></div>
+</section>
+
+<section id="download">
+<div class="section-head">
+<h2 data-i="installTitle">Install TUXIXI Terminal</h2>
+<span class="muted" data-i="installSub">Official GPG-signed repos &amp; one-line installer</span>
+</div>
+<div class="install-list">
+<div class="cmd-card">
+<div class="cmd-head">
+<span class="cmd-title" data-i="tabOneline">One-Line (All Linux)</span>
+<button class="copy-btn" data-i="copyBtn" onclick="copyInstallCmd('oneline',this)" type="button">Copy</button>
+</div>
+<pre><code>curl -fsSL https://raw.githubusercontent.com/Tuxixi-Foundation/TUXIXI-Terminal/main/install.sh | bash</code></pre>
+</div>
+<div class="cmd-card">
+<div class="cmd-head">
+<span class="cmd-title">Arch Linux (pacman)</span>
+<button class="copy-btn" data-i="copyBtn" onclick="copyInstallCmd('arch',this)" type="button">Copy</button>
+</div>
+<pre><code>curl -fsSL https://tuxixi-project.github.io/tuxixi-repo/tuxixi.asc | sudo pacman-key --add -
+sudo pacman-key --lsign-key 6837F2E5B5B8A494F8BD6432ED66FD53AD903375
+
+sudo tee -a /etc/pacman.conf &lt;&lt;'EOF'
+
+[tuxixi]
+SigLevel = Required DatabaseRequired
+Server = https://tuxixi-project.github.io/tuxixi-repo/
+EOF
+
+sudo pacman -Sy tuxixi-terminal</code></pre>
+</div>
+<div class="cmd-card">
+<div class="cmd-head">
+<span class="cmd-title">Debian / Ubuntu (apt)</span>
+<button class="copy-btn" data-i="copyBtn" onclick="copyInstallCmd('debian',this)" type="button">Copy</button>
+</div>
+<pre><code>sudo mkdir -p /usr/share/keyrings
+curl -fsSL https://tuxixi-project.github.io/tuxixi-repo/tuxixi.gpg | sudo tee /usr/share/keyrings/tuxixi.gpg &gt; /dev/null
+echo "deb [signed-by=/usr/share/keyrings/tuxixi.gpg] https://tuxixi-project.github.io/tuxixi-repo/apt/ ./" | sudo tee /etc/apt/sources.list.d/tuxixi.list
+sudo apt update &amp;&amp; sudo apt install tuxixi-terminal</code></pre>
+</div>
+<div class="cmd-card">
+<div class="cmd-head">
+<span class="cmd-title">Fedora (dnf)</span>
+<button class="copy-btn" data-i="copyBtn" onclick="copyInstallCmd('fedora',this)" type="button">Copy</button>
+</div>
+<pre><code>sudo tee /etc/yum.repos.d/tuxixi.repo &lt;&lt;'EOF'
+[tuxixi]
+name=TUXIXI Terminal Repository
+baseurl=https://tuxixi-project.github.io/tuxixi-repo/rpm/
+enabled=1
+gpgcheck=1
+repo_gpgcheck=1
+gpgkey=https://tuxixi-project.github.io/tuxixi-repo/tuxixi.asc
+EOF
+
+sudo dnf install tuxixi-terminal</code></pre>
+</div>
+</div>
+<div class="install-foot">
+<span class="muted" data-i="installNote">GPG Key: 6837F2E5B5B8A494F8BD6432ED66FD53AD903375</span>
+<a class="textlink" data-i="manualRelease" href="https://github.com/Tuxixi-Foundation/TUXIXI-Terminal/releases" rel="noopener" target="_blank">GitHub Releases (tar.gz) ↗</a>
+</div>
 </section>
 
 <section id="blog">
@@ -234,7 +307,7 @@ body::after{-webkit-mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.
 
 <footer><div class="wrap foot">
 <span data-i="footer">TUXIXI — A simple terminal for Linux.</span>
-<span><a href="https://github.com/Tuxixi-project/TUXIXI-Terminal" rel="noopener" target="_blank">GitHub</a> · GNU GPL v3.0</span>
+<span><a href="https://github.com/Tuxixi-Foundation/TUXIXI-Terminal" rel="noopener" target="_blank">GitHub</a> · GNU GPL v3.0</span>
 </div></footer>
 
 <div aria-label="Screenshot" aria-modal="true" class="modal" id="modal" role="dialog">
@@ -255,13 +328,67 @@ const POST_FILE="assets/posts/posts.md";
 const LOGO_FILE="tuxixi-512.png";
 const IMAGE_RE=/\.(png|jpe?g|webp|gif|avif|svg)$/i;
 
-const translations={
-en:{home:"Home",downloadNav:"Download",screenshotsNav:"Screenshots",blogNav:"Blog",supportersNav:"Supporters",assetsNav:"Assets",aboutNav:"About",eyebrow:"Open-source terminal for Linux",description:"TUXIXI is a terminal emulator built with Python, GTK4 and VTE. It offers a clean interface for everyday work, with useful shortcuts and customizable colors.",downloadBtn:"Download latest release ↗",aboutTitle:"About",aboutText:"TUXIXI is a simple terminal emulator for Linux. It uses your system shell instead of creating a new one.",featuresTitle:"Features",f1:"Clean, simple interface",f2:"Built with GTK4 and VTE",f3:"Customizable color themes",f4:"Keyboard shortcuts",f5:"Aliases and settings",f6:"Open source",shotsTitle:"Screenshots",shotsLoading:"Loading screenshots...",shotsEmpty:"No screenshots yet.",allShots:"View all assets →",blogTitle:"Blog",postsLoading:"Loading posts...",postsEmpty:"No posts yet.",translating:"Translating...",readMore:"Read →",supportersTitle:"Supporters",supporterYzbruh:"One of our biggest supporters, YZBruh has generously contributed to the project by hosting the TUXIXI website on his own server and gifting us our domain. We sincerely thank him for his support.",linksTitle:"Links",releaseLink:"→ Downloads",sourceLink:"→ Source code",issuesLink:"→ Report an issue",docsLink:"→ Documentation",closeBtn:"Close ✕",footer:"TUXIXI — A simple terminal for Linux."},
-az:{home:"Ana səhifə",downloadNav:"Yüklə",screenshotsNav:"Şəkillər",blogNav:"Bloq",supportersNav:"Dəstəkçilər",assetsNav:"Assets",aboutNav:"Haqqında",eyebrow:"Linux üçün açıq mənbəli terminal",description:"TUXIXI Python, GTK4 və VTE ilə hazırlanmış terminal emulyatorudur. Gündəlik iş üçün təmiz interfeys, rahat qısayollar və fərdiləşdirilə bilən rənglər təqdim edir.",downloadBtn:"Son buraxılışı yüklə ↗",aboutTitle:"Haqqında",aboutText:"TUXIXI Linux üçün sadə terminal emulyatorudur. Yeni shell yaratmaq əvəzinə sistemindəki shell-dən istifadə edir.",featuresTitle:"İmkanlar",f1:"Sadə və təmiz interfeys",f2:"GTK4 və VTE ilə hazırlanıb",f3:"Dəyişdirilə bilən rəng mövzuları",f4:"Klaviatura qısayolları",f5:"Alias və tənzimləmələr",f6:"Açıq mənbə",shotsTitle:"Ekran görüntüləri",shotsLoading:"Şəkillər yüklənir...",shotsEmpty:"Hələ ekran görüntüsü yoxdur.",allShots:"Bütün assets fayllarına bax →",blogTitle:"Bloq və xəbərlər",postsLoading:"Yazılar yüklənir...",postsEmpty:"Hələ yazı yoxdur.",translating:"Tərcümə olunur...",readMore:"Oxu →",supportersTitle:"Dəstəkçilər",supporterYzbruh:"Ən böyük dəstəkçilərimizdən biri olan YZBruh, TUXIXI-nin veb-saytını öz serverində yerləşdirərək və bizə domen hədiyyə edərək layihəyə böyük töhfə verib. Dəstəyinə görə ona çox təşəkkür edirik.",linksTitle:"Keçidlər",releaseLink:"→ Yükləmələr",sourceLink:"→ Mənbə kodu",issuesLink:"→ Xəta bildirişi",docsLink:"→ Sənədləşmə",closeBtn:"Bağla ✕",footer:"TUXIXI — Linux üçün sadə terminal."},
-tr:{home:"Ana sayfa",downloadNav:"İndir",screenshotsNav:"Ekran görüntüleri",blogNav:"Blog",supportersNav:"Destekçiler",assetsNav:"Assets",aboutNav:"Hakkında",eyebrow:"Linux için açık kaynaklı terminal",description:"TUXIXI, Python, GTK4 ve VTE ile geliştirilmiş bir terminal emülatörüdür. Günlük kullanım için temiz bir arayüz, kullanışlı kısayollar ve özelleştirilebilir renkler sunar.",downloadBtn:"En son sürümü indir ↗",aboutTitle:"Hakkında",aboutText:"TUXIXI, Linux için sade bir terminal emülatörüdür. Yeni bir shell oluşturmak yerine sisteminizdeki shell'i kullanır.",featuresTitle:"Özellikler",f1:"Temiz ve sade arayüz",f2:"GTK4 ve VTE ile geliştirildi",f3:"Özelleştirilebilir renk temaları",f4:"Klavye kısayolları",f5:"Alias ve ayarlar",f6:"Açık kaynak",shotsTitle:"Ekran görüntüleri",shotsLoading:"Ekran görüntüleri yükleniyor...",shotsEmpty:"Henüz ekran görüntüsü yok.",allShots:"Tüm assets dosyalarını gör →",blogTitle:"Blog ve haberler",postsLoading:"Yazılar yükleniyor...",postsEmpty:"Henüz yazı yok.",translating:"Çevriliyor...",readMore:"Oku →",supportersTitle:"Destekçiler",supporterYzbruh:"En büyük destekçilerimizden biri olan YZBruh, TUXIXI'nin web sitesini kendi sunucusunda barındırarak ve bize özel alan adı hediye ederek projeye büyük katkı sağlamıştır. Desteği için kendisine çok teşekkür ederiz.",linksTitle:"Bağlantılar",releaseLink:"→ İndirmeler",sourceLink:"→ Kaynak kodu",issuesLink:"→ Hata bildir",docsLink:"→ Belgeler",closeBtn:"Kapat ✕",footer:"TUXIXI — Linux için sade bir terminal."},
-es:{home:"Inicio",downloadNav:"Descargar",screenshotsNav:"Capturas",blogNav:"Blog",supportersNav:"Patrocinadores",assetsNav:"Assets",aboutNav:"Acerca de",eyebrow:"Terminal de código abierto para Linux",description:"TUXIXI es un emulador de terminal creado con Python, GTK4 y VTE. Ofrece una interfaz limpia para el trabajo diario, con atajos útiles y colores personalizables.",downloadBtn:"Descargar última versión ↗",aboutTitle:"Acerca de",aboutText:"TUXIXI es un emulador de terminal sencillo para Linux. Utiliza el shell de tu sistema en lugar de crear uno nuevo.",featuresTitle:"Características",f1:"Interfaz limpia y sencilla",f2:"Creado con GTK4 y VTE",f3:"Temas de color personalizables",f4:"Atajos de teclado",f5:"Alias y configuración",f6:"Código abierto",shotsTitle:"Capturas",shotsLoading:"Cargando capturas...",shotsEmpty:"Aún no hay capturas.",allShots:"Ver todos los assets →",blogTitle:"Blog y noticias",postsLoading:"Cargando publicaciones...",postsEmpty:"Aún no hay publicaciones.",translating:"Traduciendo...",readMore:"Leer →",supportersTitle:"Patrocinadores",supporterYzbruh:"Uno de nuestros mayores apoyos, YZBruh ha contribuido generosamente al proyecto alojando el sitio web de TUXIXI en su propio servidor y regalándonos el dominio. Le agradecemos sinceramente su apoyo.",linksTitle:"Enlaces",releaseLink:"→ Descargas",sourceLink:"→ Código fuente",issuesLink:"→ Reportar un error",docsLink:"→ Documentación",closeBtn:"Cerrar ✕",footer:"TUXIXI — Una terminal sencilla para Linux."},
-fr:{home:"Accueil",downloadNav:"Télécharger",screenshotsNav:"Captures",blogNav:"Blog",supportersNav:"Soutiens",assetsNav:"Assets",aboutNav:"À propos",eyebrow:"Terminal open-source pour Linux",description:"TUXIXI est un émulateur de terminal conçu avec Python, GTK4 et VTE. Il offre une interface épurée pour le travail quotidien, avec des raccourcis pratiques et des couleurs personnalisables.",downloadBtn:"Télécharger la dernière version ↗",aboutTitle:"À propos",aboutText:"TUXIXI est un émulateur de terminal simple pour Linux. Il utilise le shell de votre système au lieu d'en créer un nouveau.",featuresTitle:"Fonctionnalités",f1:"Interface simple et épurée",f2:"Conçu avec GTK4 et VTE",f3:"Thèmes de couleurs personnalisables",f4:"Raccourcis clavier",f5:"Alias et paramètres",f6:"Open source",shotsTitle:"Captures d'écran",shotsLoading:"Chargement des captures...",shotsEmpty:"Aucune capture pour le moment.",allShots:"Voir tous les assets →",blogTitle:"Blog et actualités",postsLoading:"Chargement des articles...",postsEmpty:"Aucun article pour le moment.",translating:"Traduction en cours...",readMore:"Lire →",supportersTitle:"Soutiens",supporterYzbruh:"L'un de nos plus grands soutiens, YZBruh a généreusement contribué au projet en hébergeant le site web de TUXIXI sur son propre serveur et en nous offrant le nom de domaine. Nous le remercions sincèrement pour son soutien.",linksTitle:"Liens",releaseLink:"→ Téléchargements",sourceLink:"→ Code source",issuesLink:"→ Signaler un problème",docsLink:"→ Documentation",closeBtn:"Fermer ✕",footer:"TUXIXI — Un terminal simple pour Linux."}
+const INSTALL_CMDS={
+oneline:`curl -fsSL https://raw.githubusercontent.com/Tuxixi-Foundation/TUXIXI-Terminal/main/install.sh | bash`,
+arch:`curl -fsSL https://tuxixi-project.github.io/tuxixi-repo/tuxixi.asc | sudo pacman-key --add -
+sudo pacman-key --lsign-key 6837F2E5B5B8A494F8BD6432ED66FD53AD903375
+
+sudo tee -a /etc/pacman.conf <<'EOF'
+
+[tuxixi]
+SigLevel = Required DatabaseRequired
+Server = https://tuxixi-project.github.io/tuxixi-repo/
+EOF
+
+sudo pacman -Sy tuxixi-terminal`,
+debian:`sudo mkdir -p /usr/share/keyrings
+curl -fsSL https://tuxixi-project.github.io/tuxixi-repo/tuxixi.gpg | sudo tee /usr/share/keyrings/tuxixi.gpg > /dev/null
+echo "deb [signed-by=/usr/share/keyrings/tuxixi.gpg] https://tuxixi-project.github.io/tuxixi-repo/apt/ ./" | sudo tee /etc/apt/sources.list.d/tuxixi.list
+sudo apt update && sudo apt install tuxixi-terminal`,
+fedora:`sudo tee /etc/yum.repos.d/tuxixi.repo <<'EOF'
+[tuxixi]
+name=TUXIXI Terminal Repository
+baseurl=https://tuxixi-project.github.io/tuxixi-repo/rpm/
+enabled=1
+gpgcheck=1
+repo_gpgcheck=1
+gpgkey=https://tuxixi-project.github.io/tuxixi-repo/tuxixi.asc
+EOF
+
+sudo dnf install tuxixi-terminal`
 };
+
+const translations={
+en:{home:"Home",downloadNav:"Download",screenshotsNav:"Screenshots",blogNav:"Blog",supportersNav:"Supporters",assetsNav:"Assets",aboutNav:"About",eyebrow:"Open-source terminal for Linux",description:"TUXIXI is a terminal emulator built with Python, GTK4 and VTE. It offers a clean interface for everyday work, with useful shortcuts and customizable colors.",downloadBtn:"Download / Install",aboutTitle:"About",aboutText:"TUXIXI is a simple terminal emulator for Linux. It uses your system shell instead of creating a new one.",featuresTitle:"Features",f1:"Minimal & Classic tab bar",f2:"Built with GTK4 and VTE",f3:"19 themes, Custom Studio & Blur/Glass",f4:"Split panes & keyboard shortcuts",f5:"Official GPG-signed repos (pacman, apt, dnf)",f6:"Open source (GPL-3.0)",shotsTitle:"Screenshots",shotsLoading:"Loading screenshots...",shotsEmpty:"No screenshots yet.",allShots:"View all assets →",blogTitle:"Blog",postsLoading:"Loading posts...",postsEmpty:"No posts yet.",translating:"Translating...",readMore:"Read →",supportersTitle:"Supporters",supporterYzbruh:"One of our biggest supporters, YZBruh has generously contributed to the project by hosting the TUXIXI website on his own server and gifting us our domain. We sincerely thank him for his support.",linksTitle:"Links",releaseLink:"→ Releases",sourceLink:"→ Source code",issuesLink:"→ Report an issue",docsLink:"→ Documentation",closeBtn:"Close ✕",footer:"TUXIXI — A simple terminal for Linux.",installTitle:"Install TUXIXI Terminal",installSub:"Official GPG-signed repos & one-line installer",tabOneline:"One-Line (All Linux)",copyBtn:"Copy",copiedBtn:"Copied ✓",installNote:"GPG Key: 6837F2E5B5B8A494F8BD6432ED66FD53AD903375",manualRelease:"GitHub Releases (tar.gz) ↗"},
+az:{home:"Ana səhifə",downloadNav:"Yüklə",screenshotsNav:"Şəkillər",blogNav:"Bloq",supportersNav:"Dəstəkçilər",assetsNav:"Assets",aboutNav:"Haqqında",eyebrow:"Linux üçün açıq mənbəli terminal",description:"TUXIXI Python, GTK4 və VTE ilə hazırlanmış terminal emulyatorudur. Gündəlik iş üçün təmiz interfeys, rahat qısayollar və fərdiləşdirilə bilən rənglər təqdim edir.",downloadBtn:"Yüklə / Quraşdır",aboutTitle:"Haqqında",aboutText:"TUXIXI Linux üçün sadə terminal emulyatorudur. Yeni shell yaratmaq əvəzinə sistemindəki shell-dən istifadə edir.",featuresTitle:"İmkanlar",f1:"Minimal və Classic tab paneli",f2:"GTK4 və VTE ilə hazırlanıb",f3:"19 tema, Custom Studio & Blur/Glass",f4:"Split bölmələr və qısayollar",f5:"Rəsmi GPG imzalı repolar (pacman, apt, dnf)",f6:"Açıq mənbə (GPL-3.0)",shotsTitle:"Ekran görüntüləri",shotsLoading:"Şəkillər yüklənir...",shotsEmpty:"Hələ ekran görüntüsü yoxdur.",allShots:"Bütün assets fayllarına bax →",blogTitle:"Bloq və xəbərlər",postsLoading:"Yazılar yüklənir...",postsEmpty:"Hələ yazı yoxdur.",translating:"Tərcümə olunur...",readMore:"Oxu →",supportersTitle:"Dəstəkçilər",supporterYzbruh:"Ən böyük dəstəkçilərimizdən biri olan YZBruh, TUXIXI-nin veb-saytını öz serverində yerləşdirərək və bizə domen hədiyyə edərək layihəyə böyük töhfə verib. Dəstəyinə görə ona çox təşəkkür edirik.",linksTitle:"Keçidlər",releaseLink:"→ Buraxılışlar",sourceLink:"→ Mənbə kodu",issuesLink:"→ Xəta bildirişi",docsLink:"→ Sənədləşmə",closeBtn:"Bağla ✕",footer:"TUXIXI — Linux üçün sadə terminal.",installTitle:"TUXIXI Terminal Quraşdırma",installSub:"Rəsmi GPG imzalı repolar və tək sətirlik quraşdırma",tabOneline:"Tək Sətir (Bütün Linux)",copyBtn:"Kopyala",copiedBtn:"Kopyalandı ✓",installNote:"GPG Açarı: 6837F2E5B5B8A494F8BD6432ED66FD53AD903375",manualRelease:"GitHub Buraxılışları (tar.gz) ↗"},
+tr:{home:"Ana sayfa",downloadNav:"İndir",screenshotsNav:"Ekran görüntüleri",blogNav:"Blog",supportersNav:"Destekçiler",assetsNav:"Assets",aboutNav:"Hakkında",eyebrow:"Linux için açık kaynaklı terminal",description:"TUXIXI, Python, GTK4 ve VTE ile geliştirilmiş bir terminal emülatörüdür. Günlük kullanım için temiz bir arayüz, kullanışlı kısayollar ve özelleştirilebilir renkler sunar.",downloadBtn:"İndir / Kur",aboutTitle:"Hakkında",aboutText:"TUXIXI, Linux için sade bir terminal emülatörüdür. Yeni bir shell oluşturmak yerine sisteminizdeki shell'i kullanır.",featuresTitle:"Özellikler",f1:"Minimal ve Classic sekme çubuğu",f2:"GTK4 ve VTE ile geliştirildi",f3:"19 tema, Custom Studio & Blur/Glass",f4:"Split bölmeler ve klavye kısayolları",f5:"Resmi GPG imzalı depolar (pacman, apt, dnf)",f6:"Açık kaynak (GPL-3.0)",shotsTitle:"Ekran görüntüleri",shotsLoading:"Ekran görüntüleri yükleniyor...",shotsEmpty:"Henüz ekran görüntüsü yok.",allShots:"Tüm assets dosyalarını gör →",blogTitle:"Blog ve haberler",postsLoading:"Yazılar yükleniyor...",postsEmpty:"Henüz yazı yok.",translating:"Çevriliyor...",readMore:"Oku →",supportersTitle:"Destekçiler",supporterYzbruh:"En büyük destekçilerimizden biri olan YZBruh, TUXIXI'nin web sitesini kendi sunucusunda barındırarak ve bize özel alan adı hediye ederek projeye büyük katkı sağlamıştır. Desteği için kendisine çok teşekkür ederiz.",linksTitle:"Bağlantılar",releaseLink:"→ Sürümler",sourceLink:"→ Kaynak kodu",issuesLink:"→ Hata bildir",docsLink:"→ Belgeler",closeBtn:"Kapat ✕",footer:"TUXIXI — Linux için sade bir terminal.",installTitle:"TUXIXI Terminal Kurulum",installSub:"Resmi GPG imzalı depolar ve tek satır kurulum",tabOneline:"Tek Satır (Tüm Linux)",copyBtn:"Kopyala",copiedBtn:"Kopyalandı ✓",installNote:"GPG Anahtarı: 6837F2E5B5B8A494F8BD6432ED66FD53AD903375",manualRelease:"GitHub Sürümleri (tar.gz) ↗"},
+es:{home:"Inicio",downloadNav:"Descargar",screenshotsNav:"Capturas",blogNav:"Blog",supportersNav:"Patrocinadores",assetsNav:"Assets",aboutNav:"Acerca de",eyebrow:"Terminal de código abierto para Linux",description:"TUXIXI es un emulador de terminal creado con Python, GTK4 y VTE. Ofrece una interfaz limpia para el trabajo diario, con atajos útiles y colores personalizables.",downloadBtn:"Descargar / Instalar",aboutTitle:"Acerca de",aboutText:"TUXIXI es un emulador de terminal sencillo para Linux. Utiliza el shell de tu sistema en lugar de crear uno nuevo.",featuresTitle:"Características",f1:"Barra de pestañas Minimal y Classic",f2:"Creado con GTK4 y VTE",f3:"19 temas, Custom Studio y Blur/Glass",f4:"Paneles divididos y atajos de teclado",f5:"Repos oficiales GPG (pacman, apt, dnf)",f6:"Código abierto (GPL-3.0)",shotsTitle:"Capturas",shotsLoading:"Cargando capturas...",shotsEmpty:"Aún no hay capturas.",allShots:"Ver todos los assets →",blogTitle:"Blog y noticias",postsLoading:"Cargando publicaciones...",postsEmpty:"Aún no hay publicaciones.",translating:"Traduciendo...",readMore:"Leer →",supportersTitle:"Patrocinadores",supporterYzbruh:"Uno de nuestros mayores apoyos, YZBruh ha contribuido generosamente al proyecto alojando el sitio web de TUXIXI en su propio servidor y regalándonos el dominio. Le agradecemos sinceramente su apoyo.",linksTitle:"Enlaces",releaseLink:"→ Versiones",sourceLink:"→ Código fuente",issuesLink:"→ Reportar un error",docsLink:"→ Documentación",closeBtn:"Cerrar ✕",footer:"TUXIXI — Una terminal sencilla para Linux.",installTitle:"Instalar TUXIXI Terminal",installSub:"Repos oficiales firmados con GPG e instalador de una línea",tabOneline:"Una línea (Todo Linux)",copyBtn:"Copiar",copiedBtn:"Copiado ✓",installNote:"Clave GPG: 6837F2E5B5B8A494F8BD6432ED66FD53AD903375",manualRelease:"GitHub Releases (tar.gz) ↗"},
+fr:{home:"Accueil",downloadNav:"Télécharger",screenshotsNav:"Captures",blogNav:"Blog",supportersNav:"Soutiens",assetsNav:"Assets",aboutNav:"À propos",eyebrow:"Terminal open-source pour Linux",description:"TUXIXI est un émulateur de terminal conçu avec Python, GTK4 et VTE. Il offre une interface épurée pour le travail quotidien, avec des raccourcis pratiques et des couleurs personnalisables.",downloadBtn:"Télécharger / Installer",aboutTitle:"À propos",aboutText:"TUXIXI est un émulateur de terminal simple pour Linux. Il utilise le shell de votre système au lieu d'en créer un nouveau.",featuresTitle:"Fonctionnalités",f1:"Barre d'onglets Minimal et Classic",f2:"Conçu avec GTK4 et VTE",f3:"19 thèmes, Custom Studio & Blur/Glass",f4:"Volets scindés et raccourcis clavier",f5:"Dépôts officiels GPG (pacman, apt, dnf)",f6:"Open source (GPL-3.0)",shotsTitle:"Captures d'écran",shotsLoading:"Chargement des captures...",shotsEmpty:"Aucune capture pour le moment.",allShots:"Voir tous les assets →",blogTitle:"Blog et actualités",postsLoading:"Chargement des articles...",postsEmpty:"Aucun article pour le moment.",translating:"Traduction en cours...",readMore:"Lire →",supportersTitle:"Soutiens",supporterYzbruh:"L'un de nos plus grands soutiens, YZBruh a généreusement contribué au projet en hébergeant le site web de TUXIXI sur son propre serveur et en nous offrant le nom de domaine. Nous le remercions sincèrement pour son soutien.",linksTitle:"Liens",releaseLink:"→ Versions",sourceLink:"→ Code source",issuesLink:"→ Signaler un problème",docsLink:"→ Documentation",closeBtn:"Fermer ✕",footer:"TUXIXI — Un terminal simple pour Linux.",installTitle:"Installer TUXIXI Terminal",installSub:"Dépôts officiels signés GPG et installeur en une ligne",tabOneline:"Une ligne (Tout Linux)",copyBtn:"Copier",copiedBtn:"Copié ✓",installNote:"Clé GPG : 6837F2E5B5B8A494F8BD6432ED66FD53AD903375",manualRelease:"GitHub Releases (tar.gz) ↗"}
+};
+
+async function copyInstallCmd(key,btn){
+  const text=INSTALL_CMDS[key]||"";
+  const dict=translations[document.documentElement.lang]||translations.en;
+  try{
+    await navigator.clipboard.writeText(text);
+  }catch{
+    const ta=document.createElement("textarea");
+    ta.value=text;
+    ta.style.position="fixed";
+    ta.style.opacity="0";
+    document.body.appendChild(ta);
+    ta.select();
+    try{document.execCommand("copy");}catch{}
+    document.body.removeChild(ta);
+  }
+  btn.classList.add("copied");
+  btn.textContent=dict.copiedBtn;
+  if(btn._t)clearTimeout(btn._t);
+  btn._t=setTimeout(()=>{
+    btn.classList.remove("copied");
+    btn.textContent=(translations[document.documentElement.lang]||translations.en).copyBtn;
+  },1600);
+}
 
 function setLanguage(lang){
   const safe=translations[lang]?lang:"en";
@@ -440,7 +567,6 @@ function cacheSet(key,val){
   trCache.set(key,val);
   try{sessionStorage.setItem("tuxtr:"+key,val);}catch{}
 }
-
 async function googleTranslate(text,lang){
   const url=`https://translate.googleapis.com/translate_a/single?client=gtx&sl=auto&tl=${encodeURIComponent(lang)}&dt=t&q=${encodeURIComponent(text)}`;
   const r=await fetch(url);
@@ -448,7 +574,6 @@ async function googleTranslate(text,lang){
   const data=await r.json();
   return Array.isArray(data&&data[0])?data[0].map(p=>p[0]||"").join(""):text;
 }
-
 async function translateText(text,lang){
   const clean=(text||"").replace(/\s+/g," ").trim();
   if(!clean)return text||"";
@@ -462,7 +587,6 @@ async function translateText(text,lang){
     return val;
   }catch{return clean;}
 }
-
 async function translateBatch(texts,lang){
   const cleaned=texts.map(t=>(t||"").replace(/\s+/g," ").trim());
   const missingIdx=[];
@@ -493,7 +617,6 @@ async function translateBatch(texts,lang){
   await flush();
   return cleaned.map(t=>t?(cacheGet(lang+"::"+t)||t):"");
 }
-
 async function translateHtml(html,lang){
   const key="html::"+lang+"::"+html;
   const hit=cacheGet(key);
@@ -518,7 +641,6 @@ async function translateHtml(html,lang){
   cacheSet(key,res);
   return res;
 }
-
 async function openTranslatedPost(post){
   const lang=document.documentElement.lang||"en";
   const dict=translations[lang]||translations.en;
@@ -530,7 +652,6 @@ async function openTranslatedPost(post){
     document.getElementById("postBody").innerHTML=translated;
   }
 }
-
 async function renderPosts(lang){
   const box=document.getElementById("posts");
   if(!allPosts.length)return;
@@ -557,7 +678,6 @@ async function renderPosts(lang){
     box.appendChild(btn);
   });
 }
-
 async function loadPosts(){
   const box=document.getElementById("posts");
   try{
